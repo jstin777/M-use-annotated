@@ -23,6 +23,42 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The "_TrialLevel" file = WHAT HAPPENS DURING ONE TRIAL. This is the class you will most
+closely mirror for Risk Aversion. It extends ControlLevel_Trial_Template (annotated in
+USE_ExperimentTemplate_Trial.cs) and, inside DefineControlLevel(), inserts the task's own
+states between the framework's SetupTrial and FinishTrial.
+
+THE TRIAL FLOW (states created at the top of DefineControlLevel):
+  SetupTrial(framework) -> InitTrial -> ChooseBalloon -> CenterSelection -> InflateBalloon
+                              -> Feedback -> ConfirmMinTrialDuration -> ITI -> FinishTrial(framework)
+
+  * InitTrial       : show the start button; wait for the subject to press it (this is the
+                      standard "trial initiation" gate). On success -> short Delay -> choice.
+  * ChooseBalloon   : show the two options (left/right balloons with their outlines = effort
+                      and coins = reward); wait until one is selected (SideChoice set);
+                      RecordChoices() logs which side / higher-or-lower effort & reward.
+  * CenterSelection : animate the chosen option to center; discard the unchosen one.
+  * InflateBalloon  : the EFFORT phase -- subject clicks repeatedly to inflate; when done the
+                      token bar fills (the reward).  (Risk Aversion has no effort phase --
+                      you would replace this with an OUTCOME state that resolves the gamble.)
+  * Feedback        : show the outcome (pop + tokens / score).
+  * ITI             : inter-trial interval (blank pause) before the next trial.
+
+The lines you will study most:
+  * The SelectionHandler setup (~line 193) -- how a choice is detected (mouse or gaze).
+  * ChooseBalloon's Update + termination -- how "which option was chosen" is read and logged.
+  * RecordChoices() / CompareValues() -- the choice-accounting pattern (copy this).
+  * DefineTrialData() (bottom) -- declares the TrialData columns; your analysis lives here.
+For Risk Aversion your key data columns would be things like ChoseRisky, RiskySide, Outcome
+(reward delivered or not), and Rewarded -- declared exactly like the AddDatum calls below.
+===============================================================================================
+*/
 using UnityEngine;
 using System.Collections.Generic;
 using USE_States;
@@ -142,6 +178,9 @@ public class EffortControl_TrialLevel : ControlLevel_Trial_Template
     private float trialDuration;
 
 
+    // The task's trial state machine is built here (see the header for the flow). Note the
+    // pattern every task follows: create the States, then wire the framework's SetupTrial into
+    // your first state and your last state into the framework's FinishTrial.
     public override void DefineControlLevel()
     {
         State InitTrial = new State("InitTrial");
@@ -191,6 +230,9 @@ public class EffortControl_TrialLevel : ControlLevel_Trial_Template
 
         //Setup Handler--------------------------------------------------------------------------------------------------------------------------------------------------
         if (Session.SessionDef.SelectionType.ToLower().Contains("gaze"))
+            // Sets up how choices are detected this trial -- gaze-based if the session uses an eye
+            // tracker, mouse/touch otherwise. The two State args say when the handler is active. Your
+            // Risk Aversion choice state will create a handler the same way.
             SelectionHandler = Session.SelectionTracker.SetupSelectionHandler("trial", "GazeShotgun", Session.GazeTracker, InitTrial, InflateBalloon);
         else
             SelectionHandler = Session.SelectionTracker.SetupSelectionHandler("trial", Session.SessionDef.SelectionType, Session.MouseTracker, InitTrial, InflateBalloon);
@@ -243,6 +285,9 @@ public class EffortControl_TrialLevel : ControlLevel_Trial_Template
             }
         });
 
+        // THE CHOICE STATE -- the heart of the task and the closest analog to your Risk Aversion
+        // decision. It presents both options, then its Update reads SelectionHandler.SuccessfulChoices
+        // to learn which side was picked, and its termination logs the choice via RecordChoices().
         //Choose Balloon state -------------------------------------------------------------------------------------------------------------------------------------------
         ChooseBalloon.AddSpecificInitializationMethod(() =>
         {
@@ -783,6 +828,10 @@ public class EffortControl_TrialLevel : ControlLevel_Trial_Template
         Inflate = true;
     }
 
+    // CHOICE ACCOUNTING -- run at the moment of choice. Increments the per-block and per-task
+    // tallies (chose left/right, higher/lower effort, higher/lower reward) using CompareValues.
+    // For Risk Aversion you would record ChoseRisky vs ChoseSafe here instead. runningPerformance
+    // (added here) is the list the adaptive-difficulty machinery reads.
     private void RecordChoices()
     {
         if(SideChoice == "Left")
@@ -837,6 +886,8 @@ public class EffortControl_TrialLevel : ControlLevel_Trial_Template
         }
     }
 
+    // Tiny helper: was the chosen option's value Higher / Lower / Same vs the alternative? The
+    // building block of the choice tallies above.
     public string CompareValues(int chosenValue, int otherValue)
     {
         if (chosenValue == otherValue)
@@ -1063,6 +1114,11 @@ public class EffortControl_TrialLevel : ControlLevel_Trial_Template
         TrialSummaryString = "";
     }
 
+    // DECLARES THE TrialData COLUMNS (one AddDatum per column). Each takes a name and a function
+    // that fetches the value when a row is written at trial end -- see USE_Data.cs. THIS is where
+    // your Risk Aversion analysis variables get recorded: e.g.
+    //   TrialData.AddDatum("ChoseRisky", () => ChoseRisky);
+    //   TrialData.AddDatum("Rewarded",   () => Rewarded);
     private void DefineTrialData()
     {
         TrialData.AddDatum("TrialID", () => CurrentTrial.TrialID);

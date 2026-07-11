@@ -75,7 +75,7 @@ edited (an added comment would be copied into every generated task).
 - [x] **B11** — Task tooling: `Editor/TaskCreation.cs`, `Editor/GenerateConfigTemplates.cs`, `_USE_Tasks/USE_Tasks_CustomTypes.cs`, `Assets/WindowManager.cs` (+ document ScriptTemplates)
 
 **Phase 1 (cont.) — task library**
-- [ ] **B12** — **EffortControl** (most thorough — closest model for Risk Aversion)
+- [x] **B12** — **EffortControl** (most thorough — closest model for Risk Aversion)
 - [ ] **B13** — WorkingMemory, VisualSearch, WhatWhenWhere
 - [ ] **B14** — FlexLearning, FeatureUncertaintyWM, ContinuousRecognition
 - [ ] **B15** — KeepTrack, THR, THRQ
@@ -245,9 +245,9 @@ Legend: `[ ]` pending → `[x]` annotated. Line counts from Phase 0.
 - [ ] `_USE_Tasks/ContinuousRecognition/ContinuousRecognition_TaskLevel.cs` (237)
 - [ ] `_USE_Tasks/ContinuousRecognition/ContinuousRecognition_TrialLevel.cs` (1561)
 - [ ] `_USE_Tasks/ContinuousRecognition/ShakeStim.cs` (55)
-- [ ] `_USE_Tasks/EffortControl/EffortControl_Namespace.cs` (145)
-- [ ] `_USE_Tasks/EffortControl/EffortControl_TaskLevel.cs` (162)
-- [ ] `_USE_Tasks/EffortControl/EffortControl_TrialLevel.cs` (1136)
+- [x] `_USE_Tasks/EffortControl/EffortControl_Namespace.cs` (145)
+- [x] `_USE_Tasks/EffortControl/EffortControl_TaskLevel.cs` (162)
+- [x] `_USE_Tasks/EffortControl/EffortControl_TrialLevel.cs` (1136)
 - [ ] `_USE_Tasks/FeatureUncertaintyWM/FeatureUncertaintyWM_Namespace.cs` (152)
 - [ ] `_USE_Tasks/FeatureUncertaintyWM/FeatureUncertaintyWM_TaskLevel.cs` (112)
 - [ ] `_USE_Tasks/FeatureUncertaintyWM/FeatureUncertaintyWM_TrialLevel.cs` (922)

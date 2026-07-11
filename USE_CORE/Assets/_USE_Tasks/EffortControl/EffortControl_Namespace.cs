@@ -23,6 +23,35 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The "_Namespace" file of the EffortControl task = its DATA DEFINITIONS. Every task has one.
+Here the task subclasses the four framework "Def" base classes (from USE_Def_Namespace.cs +
+USE_StimulusManagement.cs) to add its own fields:
+
+  EffortControl_TaskDef   : (empty here) -- task-wide settings; inherits TaskDef's fields.
+  EffortControl_BlockDef  : per-block settings PLUS the logic that turns a block into trials.
+  EffortControl_TrialDef  : per-trial settings -- one row of the TrialDef config file.
+  EffortControl_StimDef   : (empty here) -- per-stimulus settings; inherits StimDef.
+
+EffortControl is a two-option CHOICE task: each trial shows a LEFT and a RIGHT balloon, each
+with an EFFORT cost (NumClicks* = how many clicks to inflate it) and a REWARD (NumCoins* =
+tokens earned). The subject picks a side, trading effort against reward. Read the field names
+below as the knobs of that trade-off.
+
+>>> WHY THIS IS YOUR RISK AVERSION TEMPLATE <<<
+Risk Aversion is ALSO a two-option choice, but the axes are "safe vs risky" instead of
+"effort vs reward". So your RiskAversion_TrialDef would replace these fields with, e.g.:
+    SafeMagnitude, SafeProbability (=1), RiskyMagnitude, RiskyProbability (<1),
+    SafeSide ("Left"/"Right")   -- and reuse this exact Def structure.
+GenerateTrialDefsFromBlockDef (below) shows how a block spec is expanded into many trials --
+you would copy this pattern, carrying your fields onto each generated trial.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using USE_Def_Namespace;
@@ -35,6 +64,9 @@ namespace EffortControl_Namespace
     {
     }
 
+    // The per-block settings. The Num*Left/Num*Right fields describe the two options for the
+    // block; GenerateTrialDefsFromBlockDef stamps them onto each trial. For Risk Aversion these
+    // would become your safe/risky magnitudes and probabilities.
     public class EffortControl_BlockDef : BlockDef
     {
         public int NumClicksLeft;
@@ -50,6 +82,10 @@ namespace EffortControl_Namespace
         public bool TokensInMiddleOfOutlines;
         
 
+        // Called by the framework when a block's trials are defined by the BLOCK (not listed
+        // individually in a TrialDef file). It builds NumTrials TrialDefs, copying this block's
+        // option values onto each. Copy this method's shape for Risk Aversion, carrying your own
+        // fields onto each generated trial.
         public override void GenerateTrialDefsFromBlockDef()
         {
             //pick # of trials from minmax
@@ -102,6 +138,8 @@ namespace EffortControl_Namespace
             }
         }
         
+        // The other path: when trials ARE listed individually in a TrialDef file, this fills in the
+        // block-level fields the per-trial rows do not specify.
         public override void AddToTrialDefsFromBlockDef()
         {
             MaxTrials = TrialDefs.Count;
@@ -123,6 +161,9 @@ namespace EffortControl_Namespace
         }
     }
 
+    // One trial = one row of the TrialDef config file. These fields (plus the inherited TrialDef
+    // fields like TrialID, BlockCount, ContextName) fully specify a single trial. For Risk
+    // Aversion: SafeMag/SafeProb/RiskyMag/RiskyProb/SafeSide etc.
     public class EffortControl_TrialDef : TrialDef
     {
         public int NumClicksLeft;

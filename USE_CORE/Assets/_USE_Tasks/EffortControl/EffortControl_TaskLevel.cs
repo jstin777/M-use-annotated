@@ -23,6 +23,29 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The "_TaskLevel" file = the BLOCK-level logic and the SUMMARY/REPORTING for the task. It
+extends ControlLevel_Task_Template (annotated in USE_ExperimentTemplate_Task.cs). Compared to
+the TrialLevel it is short, because the framework's block loop does most of the work; a task's
+TaskLevel typically only:
+
+  * DefineControlLevel(): hook the block start (here: set the background context/skybox and
+    reset per-block counters).
+  * DefineBlockData(): declare the BlockData file columns (one row per block).
+  * Override the summary/report hooks that fill the experimenter display and results screen:
+    GetTaskSummaryData, GetTaskResultsData, SetBlockSummaryString, SetTaskSummaryString.
+
+The per-task tally fields at the top (NumChosenLeft_Task, NumHigherRewardChosen_Task, ...) are
+incremented by the TrialLevel and summarized here. For Risk Aversion you would keep a parallel
+set (e.g. NumChoseRisky_Task, NumRewarded_Task) and report "% chose risky" the same way
+SetTaskSummaryString reports "% Chose Higher Reward" below.
+===============================================================================================
+*/
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -51,6 +74,9 @@ public class EffortControl_TaskLevel : ControlLevel_Task_Template
     EffortControl_TrialLevel trialLevel;
 
 
+    // Block-level setup: runs once per block start. Here it just sets the trial background
+    // ("context"/skybox) and resets the TrialLevel's per-block counters. Simple by design --
+    // the framework's RunBlock -> BlockFeedback -> FinishTask loop handles the rest.
     public override void DefineControlLevel()
     {
         trialLevel = (EffortControl_TrialLevel)TrialLevel;
@@ -69,6 +95,8 @@ public class EffortControl_TaskLevel : ControlLevel_Task_Template
 
 
 
+    // Fills the end-of-session SUMMARY (written to the SummaryData JSON and shown on the
+    // experimenter display). Override this to report your task's headline numbers.
     public override OrderedDictionary GetTaskSummaryData()
     {
 
@@ -117,6 +145,8 @@ public class EffortControl_TaskLevel : ControlLevel_Task_Template
         CurrentBlockSummaryString.AppendLine(CurrentBlockString).ToString();
     }
 
+    // Declares the BlockData columns (one row per block), same AddDatum pattern as TrialData.
+    // Your Risk Aversion version would add columns like "ChoseRisky", "NumRewarded".
     void DefineBlockData()
     {
         BlockData.AddDatum("TrialsCompleted", () => trialLevel.Completions_Block);
