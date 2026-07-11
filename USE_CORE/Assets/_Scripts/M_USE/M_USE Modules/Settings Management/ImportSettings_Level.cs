@@ -24,6 +24,39 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The CONFIG-FILE READER of M-USE: a reusable child control level that takes a "shopping list"
+of settings files (SettingsDetails: what filename to search for, how to parse it, what C#
+type to produce) and works through it one file at a time:
+
+    GetFilePath -> LoadFile -> ParseFile -> (next item on the list...) -> (level ends)
+
+Whoever runs it (SetupSession_Level for session configs, VerifyTask_Level for task configs)
+watches the fileParsed flag and collects each parsedResult as it appears.
+
+It hides the two messiest realities of config loading:
+ 1. WHERE files live -- local folder, built-in Resources, or a web server (coroutines +
+    callbacks handle the asynchronous cases).
+ 2. WHAT FORMAT they are in -- the parsing styles:
+      "SingleType" : a tab-delimited text file of Name<TAB>Type<TAB>Value rows, parsed
+                     field-by-field into ONE object (e.g. the SessionDef/TaskDef);
+      "Array"      : a tab-delimited table -- header row = field names, each following row
+                     becomes one object (e.g. TrialDefs, BlockDefs, StimDefs); internally
+                     this calls the ConvertTextToSettings_SingleTypeArray parser;
+      "JSON"       : standard JSON text (e.g. event-code dictionaries).
+    (Style names are compared case-insensitively; if none is given, the style is guessed
+     from the file -- see DetermineParsingStyle.)
+The tab-delimited formats are why config files can be edited in Excel/Sheets.
+Much of the file's bulk below is the field-by-field reflection parser: it looks up each
+named field on the target type and converts the string to the right C# type, with clear
+error messages naming the file and field when something does not parse.
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -1105,6 +1138,8 @@ public class ImportSettings_Level : ControlLevel
 
 }
 
+// SettingsDetails -- one item on the shopping list: the search string (file name pattern),
+// parsing style, target C# type, and -- once processed -- the file's path/content/result.
 public class SettingsDetails
 {
     public string SettingParsingStyle;

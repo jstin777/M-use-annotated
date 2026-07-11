@@ -25,6 +25,22 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+All communication with the OPTIONAL web server (used when configs/data live on a server
+rather than the local disk -- chiefly web builds). A static toolbox of coroutines that
+wrap Unity's UnityWebRequest: test the connection, list config folders, download files
+and textures/audio, create folders/files, append rows to server-side data files, copy
+folders. The server side is a set of small PHP scripts (see GeneralScripts/PHP_Scripts);
+each method here calls one of them with form data.
+CoroutineHelper at the bottom lets non-MonoBehaviour code (like ControlLevel logic in
+plain classes) start coroutines by piggybacking on a hidden helper GameObject.
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;

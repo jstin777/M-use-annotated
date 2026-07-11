@@ -24,6 +24,32 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The CONCRETE DATA FILES of an experiment, built on the engine in USE_Data.cs. Each small
+class = one kind of output file, pre-loaded with its standard columns:
+
+ * SessionData    -- one row per task run in the session.
+ * BlockData      -- one row per block (task adds columns via its BlockData).
+ * TrialData      -- one row per trial -- THE file your analysis will live on; each task
+                     adds its own columns (choice, outcome, reaction time...) in its
+                     TrialLevel's DefineTrialData override.
+ * FrameData      -- one row EVERY FRAME (timestamps, input, state names) -- large but
+                     gold for precise timing reconstruction.
+ * GazeData       -- one row per eye-tracker sample (Tobii).
+ * SerialSentData / SerialRecvData -- everything sent/received over the serial port
+                     (neurophysiology sync), for exact hardware-event reconstruction.
+ * SummaryData    -- end-of-session per-task summary written as JSON.
+ * SessionDataControllers -- small factory that creates/destroys these controllers as
+                     GameObjects so Unity runs their update loops.
+Naming convention on disk: <FilePrefix>__<Kind>Data_<indexes>.txt inside per-task and
+per-trial folders -- the indexes and folder juggling are handled here.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Collections;

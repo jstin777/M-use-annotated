@@ -66,7 +66,7 @@ edited (an added comment would be copied into every generated task).
 - [x] **B2** — Session level: `USE_ExperimentTemplate_Session.cs`, `SetupSession_Level.cs`, `InitScreen_Level.cs`
 - [x] **B3** — Task level: `USE_ExperimentTemplate_Task.cs`, `SetupTask_Level.cs`, `VerifyTask_Level.cs`
 - [x] **B4** — Trial level: `USE_ExperimentTemplate_Trial.cs`, `SetupTrial_Level.cs`
-- [ ] **B5** — Modules: Settings Management, `USE_Settings.cs`, Data Management
+- [x] **B5** — Modules: Settings Management, `USE_Settings.cs`, Data Management
 - [ ] **B6** — Modules: InputHandling, StimulusHandling
 - [ ] **B7** — Modules: ConfigUI, Initialization Screen
 - [ ] **B8** — Modules: FBControllers, `EventCodeManager.cs`, `SyncBoxController.cs`, Ports_Management, TimingVerification
@@ -123,7 +123,7 @@ Legend: `[ ]` pending → `[x]` annotated. Line counts from Phase 0.
 - [ ] `_Scripts/M_USE/M_USE Modules/EventCodeManager.cs` (314)
 - [ ] `_Scripts/M_USE/M_USE Modules/SyncBoxController.cs` (104)
 - [ ] `_Scripts/M_USE/M_USE Modules/USE_Def_Namespace.cs` (726)
-- [ ] `_Scripts/M_USE/M_USE Modules/USE_Settings.cs` (996)
+- [x] `_Scripts/M_USE/M_USE Modules/USE_Settings.cs` (996)
 - [ ] `_Scripts/M_USE/M_USE Modules/USE_UI.cs` (719)
 - [ ] `_Scripts/M_USE/M_USE Modules/AIPlayer/AIDataStructurces.cs` (67)
 - [ ] `_Scripts/M_USE/M_USE Modules/AIPlayer/AIPlayer.cs` (94)
@@ -141,10 +141,10 @@ Legend: `[ ]` pending → `[x]` annotated. Line counts from Phase 0.
 - [ ] `_Scripts/M_USE/M_USE Modules/ConfigUI/JsonSaveLoad/example/TestJsonSaveLoad.cs` (67)
 - [ ] `_Scripts/M_USE/M_USE Modules/ConfigUI/TestConfigUI/TestConfigUI.cs` (57)
 - [ ] `_Scripts/M_USE/M_USE Modules/ConfigUI/TestConfigUI/UIHotkeySelect.cs` (218)
-- [ ] `_Scripts/M_USE/M_USE Modules/Data Management/LogWriter.cs` (222)
-- [ ] `_Scripts/M_USE/M_USE Modules/Data Management/ServerManager.cs` (380)
-- [ ] `_Scripts/M_USE/M_USE Modules/Data Management/USE_Data.cs` (744)
-- [ ] `_Scripts/M_USE/M_USE Modules/Data Management/USE_ExperimentTemplate_Data.cs` (393)
+- [x] `_Scripts/M_USE/M_USE Modules/Data Management/LogWriter.cs` (222)
+- [x] `_Scripts/M_USE/M_USE Modules/Data Management/ServerManager.cs` (380)
+- [x] `_Scripts/M_USE/M_USE Modules/Data Management/USE_Data.cs` (744)
+- [x] `_Scripts/M_USE/M_USE Modules/Data Management/USE_ExperimentTemplate_Data.cs` (393)
 - [ ] `_Scripts/M_USE/M_USE Modules/Display Management/USE_CoordinateConverter.cs` (370)
 - [ ] `_Scripts/M_USE/M_USE Modules/Display Management/USE_DisplayManagement.cs` (319)
 - [ ] `_Scripts/M_USE/M_USE Modules/ExperimenterDisplay/BlockInfoPanel.cs` (129)
@@ -192,7 +192,7 @@ Legend: `[ ]` pending → `[x]` annotated. Line counts from Phase 0.
 - [ ] `_Scripts/M_USE/M_USE Modules/Ports_Management/SerialPortThreaded.cs` (413)
 - [ ] `_Scripts/M_USE/M_USE Modules/Ports_Management/UDPManager.cs` (202)
 - [ ] `_Scripts/M_USE/M_USE Modules/Ports_Management/USE_Utilities.cs` (351)
-- [ ] `_Scripts/M_USE/M_USE Modules/Settings Management/ImportSettings_Level.cs` (1132)
+- [x] `_Scripts/M_USE/M_USE Modules/Settings Management/ImportSettings_Level.cs` (1132)
 - [ ] `_Scripts/M_USE/M_USE Modules/StimulusHandling/StimDefPointer.cs` (59)
 - [ ] `_Scripts/M_USE/M_USE Modules/StimulusHandling/USE_StimulusManagement.cs` (900)
 - [ ] `_Scripts/M_USE/M_USE Modules/TimingVerification/FlashPanelController.cs` (179)

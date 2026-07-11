@@ -24,6 +24,35 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The GENERIC DATA-RECORDING ENGINE. Every output file M-USE writes (trial data, block data,
+frame-by-frame data, gaze data...) is produced by a DataController built from these pieces:
+
+ * Datum<T>     -- ONE COLUMN of an output file. Crucially, a Datum stores a FUNCTION that
+                   fetches the current value (e.g. () => TrialCount_InTask), not a value.
+                   When a row is written, every column's function is called at that instant.
+                   This is why task code just declares columns once and never "pushes" data.
+ * HeldDatum<T> -- a column that reports a value from N frames ago (needed for values that
+                   are only known after the fact, like a state's duration).
+ * DataController -- the file writer: owns the list of Datums, buffers rows in memory
+                   (AppendDataToBuffer = collect a row now; AppendDataToFile = flush the
+                   buffer to disk/server), creates files with a header row, and can write
+                   locally or to the web server. Tab-separated text = opens in Excel/R/pandas.
+
+The long run of AddDatum overloads below exists because each supported column type
+(int, float, string, bool, vectors, lists, nullable versions...) needs its own
+string-conversion; they all funnel into the same pattern.
+
+For your Risk Aversion task you will not touch this file -- you will call
+TrialData.AddDatum("ChoseRisky", () => ChoseRisky) etc. from your TrialLevel and the
+machinery here does the rest.
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;

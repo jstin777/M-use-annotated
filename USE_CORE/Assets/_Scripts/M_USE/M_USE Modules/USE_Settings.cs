@@ -24,6 +24,24 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+Two related settings stores (NOT the config-file parser -- that is ImportSettings_Level):
+
+ * Settings (class)          -- one named bag of key->value settings of mixed types.
+ * SessionSettings (static)  -- the global registry of those bags, with helpers to read a
+   value by name from anywhere: SessionSettings.Get("bagName", "settingName"). It also
+   supports Save()/Restore() snapshots -- used when entering a task so that anything the
+   task changes can be rolled back when returning to the task-selection menu.
+
+Beginner note: values are stored as "object" (any type) and cast on the way out, so a typo
+in a name or a wrong type shows up at RUNTIME as an error message, not at compile time.
+===============================================================================================
+*/
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;

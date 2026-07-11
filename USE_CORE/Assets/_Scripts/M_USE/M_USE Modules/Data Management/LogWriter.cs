@@ -25,6 +25,17 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+Captures every Debug.Log / warning / error Unity prints during a session and writes them to
+a log file alongside the data (locally or on the server), buffering messages until the data
+folder exists. Invaluable for after-the-fact debugging of a session that ran unattended.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
