@@ -24,6 +24,16 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+The variable types the ConfigUI panel can display. ConfigVar<T> wraps a value with a name
+and "dirty" tracking; ConfigNumber/ConfigBoolean/etc. are the concrete flavors, and
+ConfigVarStore is the named collection a task hands to the panel. Task trial code reads
+current values each trial (e.g. via GetVariable), so panel edits take effect next trial.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

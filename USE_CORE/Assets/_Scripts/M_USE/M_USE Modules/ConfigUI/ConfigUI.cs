@@ -24,6 +24,19 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The LIVE TUNING PANEL on the experimenter's display. Tasks expose chosen variables (from
+ConfigVars.cs) -- e.g. reward duration, timeout lengths -- and this class builds an on-screen
+UI control for each (number field, checkbox, slider...) while the task runs, so the
+experimenter can tweak values BETWEEN TRIALS without editing config files or restarting.
+The Task level calls GenerateUI() at task start with the task's ConfigUiVariables store.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
