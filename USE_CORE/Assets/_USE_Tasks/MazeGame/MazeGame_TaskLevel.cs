@@ -23,6 +23,28 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+A maze-navigation task: the subject must move through a grid MAZE by selecting adjacent
+tiles along a path from start to goal, learning the correct route by trial and error. The
+maze layout, tiles, and connections are built by the helper classes below.
+
+Trial states: InitTrial -> ChooseTile -> SelectionFeedback -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md). This task also has several HELPER files (listed
+below) because it is more game-like than the others:
+  MazeGame_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  MazeGame_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  MazeGame_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: block-level logic and summary reporting.
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;

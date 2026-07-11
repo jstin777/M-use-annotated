@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+FruitRunner: one collectable item (its type, value, and collection behavior).
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;

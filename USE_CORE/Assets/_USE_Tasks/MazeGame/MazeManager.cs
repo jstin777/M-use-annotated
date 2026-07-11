@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Helper for MazeGame: builds/loads the maze layout and manages maze state during a trial.
+===============================================================================================
+*/
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

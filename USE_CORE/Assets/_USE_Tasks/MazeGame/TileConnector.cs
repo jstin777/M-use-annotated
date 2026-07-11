@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Helper for MazeGame: the visual/logical connection (edge) between adjacent tiles.
+===============================================================================================
+*/
 using UnityEngine;
 using UnityEngine.UI.Extensions;
 

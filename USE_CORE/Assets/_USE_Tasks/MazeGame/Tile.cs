@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Helper for MazeGame: one maze tile (a selectable grid cell) and its visual/logical state.
+===============================================================================================
+*/
 using UnityEngine;
 using System.Collections.Generic;
 using HiddenMaze;

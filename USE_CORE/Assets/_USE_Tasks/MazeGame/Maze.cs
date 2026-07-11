@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Helper for MazeGame: represents a maze (grid, start/goal, the correct path) and validates moves.
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;

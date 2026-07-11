@@ -1,3 +1,26 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+An 'endless runner' game-like task: the player character runs forward and the subject steers
+(via movement circles) to collect target FRUIT items and avoid others, with score and
+celebration feedback. The most game-engine-heavy task -- most files are managers for the
+floor, items, player, camera, audio, and scoring rather than experiment logic.
+
+Trial states: InitTrial -> Setup -> Play -> Celebration -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md). This task also has several HELPER files (listed
+below) because it is more game-like than the others:
+  FruitRunner_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  FruitRunner_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  FruitRunner_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: block-level logic and summary reporting.
+===============================================================================================
+*/
 using USE_ExperimentTemplate_Task;
 using FruitRunner_Namespace;
 using UnityEngine;

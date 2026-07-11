@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+FruitRunner: controls the running player character (movement, lane changes, collisions).
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+FruitRunner: tracks and displays the running score.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;

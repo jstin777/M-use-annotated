@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+FruitRunner: spawns and manages the collectable/avoidable items in the lane.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using FruitRunner_Namespace;
 using UnityEngine;
