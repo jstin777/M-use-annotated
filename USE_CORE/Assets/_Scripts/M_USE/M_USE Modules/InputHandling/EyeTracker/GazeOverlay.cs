@@ -1,3 +1,11 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Draws the live gaze point on the EXPERIMENTER's display copy of the participant screen, so
+the experimenter can watch where the subject is looking in real time.
+===============================================================================================
+*/
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;

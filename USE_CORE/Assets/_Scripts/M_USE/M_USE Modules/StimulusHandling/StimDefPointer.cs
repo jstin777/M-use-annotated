@@ -24,6 +24,15 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Tiny MonoBehaviour attached to each stimulus GameObject, holding a reference back to its
+StimDef. When input raycasts hit an object, this is how the code finds out WHICH stimulus
+(with what reward probability, etc.) was selected -- see GetStimDefFromGameObject usages.
+===============================================================================================
+*/
 using UnityEngine;
 using USE_StimulusManagement;
 

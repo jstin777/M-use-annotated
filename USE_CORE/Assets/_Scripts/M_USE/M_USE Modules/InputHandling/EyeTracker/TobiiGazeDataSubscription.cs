@@ -24,6 +24,15 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Subscribes to the Tobii stream of gaze samples and forwards each sample into M-USE
+(GazeData file + live gaze point). Runs on a background thread callback from the SDK, so
+data is queued and consumed on Unity's main thread.
+===============================================================================================
+*/
 using EyeTrackerData_Namespace;
 using System.Collections.Generic;
 using System.Linq;

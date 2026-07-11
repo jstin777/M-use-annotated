@@ -25,6 +25,15 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Base class for eye-tracker controllers: the shared interface (connect, subscribe to gaze
+data, calibration hooks) that concrete tracker implementations fill in. Only the Tobii
+implementation exists in this repo.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using Tobii.Research;

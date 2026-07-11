@@ -67,7 +67,7 @@ edited (an added comment would be copied into every generated task).
 - [x] **B3** — Task level: `USE_ExperimentTemplate_Task.cs`, `SetupTask_Level.cs`, `VerifyTask_Level.cs`
 - [x] **B4** — Trial level: `USE_ExperimentTemplate_Trial.cs`, `SetupTrial_Level.cs`
 - [x] **B5** — Modules: Settings Management, `USE_Settings.cs`, Data Management
-- [ ] **B6** — Modules: InputHandling, StimulusHandling
+- [x] **B6** — Modules: InputHandling, StimulusHandling
 - [ ] **B7** — Modules: ConfigUI, Initialization Screen
 - [ ] **B8** — Modules: FBControllers, `EventCodeManager.cs`, `SyncBoxController.cs`, Ports_Management, TimingVerification
 - [ ] **B9** — Modules: ExperimenterDisplay, ExperimenterView, Display Management, AIPlayer, `USE_Def_Namespace.cs`, `USE_UI.cs`, `ApplicationQuit.cs`
@@ -179,22 +179,22 @@ Legend: `[ ]` pending → `[x]` annotated. Line counts from Phase 0.
 - [ ] `_Scripts/M_USE/M_USE Modules/Initialization Screen/LocateFile/StandaloneFileBrowser/Sample/CanvasSampleSaveFileText.cs` (55)
 - [ ] `_Scripts/M_USE/M_USE Modules/Initialization Screen/Session Details/ItemSessionDetailsUI.cs` (50)
 - [ ] `_Scripts/M_USE/M_USE Modules/Initialization Screen/Session Details/SessionDetails.cs` (73)
-- [ ] `_Scripts/M_USE/M_USE Modules/InputHandling/InputBroker.cs` (444)
-- [ ] `_Scripts/M_USE/M_USE Modules/InputHandling/InputTracker.cs` (69)
-- [ ] `_Scripts/M_USE/M_USE Modules/InputHandling/MouseTracker.cs` (134)
-- [ ] `_Scripts/M_USE/M_USE Modules/InputHandling/SelectionTracking.cs` (775)
-- [ ] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/EyeTrackerController_Base.cs` (59)
-- [ ] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/EyeTrackerData_Namespace.cs` (61)
-- [ ] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/GazeOverlay.cs` (75)
-- [ ] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/GazeTracker.cs` (79)
-- [ ] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/TobiiEyeTrackerController.cs` (98)
-- [ ] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/TobiiGazeDataSubscription.cs` (149)
+- [x] `_Scripts/M_USE/M_USE Modules/InputHandling/InputBroker.cs` (444)
+- [x] `_Scripts/M_USE/M_USE Modules/InputHandling/InputTracker.cs` (69)
+- [x] `_Scripts/M_USE/M_USE Modules/InputHandling/MouseTracker.cs` (134)
+- [x] `_Scripts/M_USE/M_USE Modules/InputHandling/SelectionTracking.cs` (775)
+- [x] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/EyeTrackerController_Base.cs` (59)
+- [x] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/EyeTrackerData_Namespace.cs` (61)
+- [x] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/GazeOverlay.cs` (75)
+- [x] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/GazeTracker.cs` (79)
+- [x] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/TobiiEyeTrackerController.cs` (98)
+- [x] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/TobiiGazeDataSubscription.cs` (149)
 - [ ] `_Scripts/M_USE/M_USE Modules/Ports_Management/SerialPortThreaded.cs` (413)
 - [ ] `_Scripts/M_USE/M_USE Modules/Ports_Management/UDPManager.cs` (202)
 - [ ] `_Scripts/M_USE/M_USE Modules/Ports_Management/USE_Utilities.cs` (351)
 - [x] `_Scripts/M_USE/M_USE Modules/Settings Management/ImportSettings_Level.cs` (1132)
-- [ ] `_Scripts/M_USE/M_USE Modules/StimulusHandling/StimDefPointer.cs` (59)
-- [ ] `_Scripts/M_USE/M_USE Modules/StimulusHandling/USE_StimulusManagement.cs` (900)
+- [x] `_Scripts/M_USE/M_USE Modules/StimulusHandling/StimDefPointer.cs` (59)
+- [x] `_Scripts/M_USE/M_USE Modules/StimulusHandling/USE_StimulusManagement.cs` (900)
 - [ ] `_Scripts/M_USE/M_USE Modules/TimingVerification/FlashPanelController.cs` (179)
 
 ### B10 — GeneralScripts

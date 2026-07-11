@@ -1,3 +1,13 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+The concrete Tobii eye-tracker integration (built on the TobiiPro SDK in Assets/TobiiPro):
+finds/connects the tracker, runs screen-based calibration (used by the GazeCalibration
+task), converts Tobii's normalized coordinates to screen pixels, and manages the
+calibration state flags the session/trial levels check.
+===============================================================================================
+*/
 using System.Collections;
 using UnityEngine;
 using Tobii.Research;

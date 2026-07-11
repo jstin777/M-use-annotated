@@ -24,6 +24,33 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+HOW A "CHOICE" HAPPENS IN M-USE -- probably the most important module file for a task
+author. Three classes:
+
+ * SelectionTracker  -- session-wide registry; each frame the active handlers get updated
+                        (the Session level calls UpdateActiveSelections in its LateUpdates).
+ * USE_Selection     -- ONE selection attempt: the object being selected, when it started,
+                        how long it has lasted, whether it ended successfully or broke.
+ * SelectionHandler  -- the rules engine a task configures for its choice states:
+     - WHERE input comes from (mouse position by default, gaze for eye-tracking setups);
+     - WHAT counts as a choice: minimum hold time before it starts
+       (TimeBeforeChoiceStarts), required total duration (TotalChoiceDuration), and how far
+       the pointer may drift mid-hold (MaxPixelDisplacement);
+     - custom Init/Update/Termination conditions and error triggers (each a BoolDelegate),
+       so tasks can add rules like "only stimuli, not background" or "not during feedback";
+     - the results: LastChoice / LastSuccessfulChoice / SuccessfulChoices etc., which task
+       states read in their termination criteria ("choice made -> go to feedback state").
+Typical task usage: create a handler for a trial state via Session.SelectionTracker
+(e.g. SetupSelectionHandler in tasks), set durations from config, then check
+handler.LastSuccessfulChoice in that state's SpecifyTermination.
+===============================================================================================
+*/
 using System;
 using System.Collections.Generic;
 using UnityEngine;

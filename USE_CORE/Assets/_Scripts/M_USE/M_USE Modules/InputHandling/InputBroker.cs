@@ -23,6 +23,21 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The INPUT MIDDLEMAN. Code never asks Unity directly "is the mouse button down?" -- it asks
+InputBroker (InputBroker.GetMouseButtonDown, .mousePosition, .GetKeyDown...). Why the
+indirection? Because input can then be SIMULATED: the AI player, remote web input, and
+automated testing can inject fake clicks/keys through the same interface, and every real or
+simulated input flows through one place. "Shotgun" raycasts cast a small cluster of rays
+around the pointer (radius set per-task from the TaskDef) so near-misses on small stimuli
+still register -- important for touchscreens and monkeys.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;

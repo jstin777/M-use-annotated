@@ -24,6 +24,17 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The mouse/touch input tracker: samples the pointer position each frame via InputBroker,
+raycasts into the scene to find the object under the pointer, and counts clicks
+(GetClickCount feeds the per-block touch statistics).
+===============================================================================================
+*/
 using System;
 using UnityEngine;
 using USE_Data;

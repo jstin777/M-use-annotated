@@ -24,6 +24,15 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+The gaze counterpart of MouseTracker: an InputTracker that samples the current gaze point
+each frame and raycasts to find the object being looked at, so SelectionHandlers can treat
+"looking at X long enough" exactly like "hovering the mouse on X".
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using USE_Data;

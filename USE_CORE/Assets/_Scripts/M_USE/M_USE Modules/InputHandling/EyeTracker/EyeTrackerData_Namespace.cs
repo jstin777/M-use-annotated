@@ -24,6 +24,14 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Data classes describing one gaze sample (per-eye position, pupil size, validity flags,
+timestamps) in the format the GazeData file records.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

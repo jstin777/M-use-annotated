@@ -24,6 +24,17 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+Tiny abstract base class for input trackers (MouseTracker, GazeTracker): each frame Unity
+calls Update() here, which calls the subclass's CustomUpdate to sample its input source and
+find what object is being pointed at.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using USE_Data;

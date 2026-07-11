@@ -25,6 +25,31 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+STIMULI. Two central classes:
+
+ * StimDef   -- one stimulus: what to show (a scene object, a prefab path, an external
+                image/model file, or a Resources path), where (StimLocation), scale,
+                behavioral meaning (StimTrialRewardMag etc.), and bookkeeping (which
+                StimGroups it belongs to). Load() knows how to fetch the stimulus from
+                whichever source applies; DestroyStimGameObject cleans it up.
+                Tasks subclass StimDef in their _Namespace.cs to add task-specific fields
+                (read straight from the StimDef config file by name).
+ * StimGroup -- a named set of StimDefs handled together. The key convenience:
+                SetVisibilityOnOffStates(stateA, stateB) makes the whole group appear when
+                stateA initializes and disappear when stateB terminates -- which is how
+                task code shows/hides stimuli without touching Unity objects directly.
+                Groups also load/destroy their members together.
+
+StimDefPointer (separate small file) is the glue that lets a raycast hit a Unity GameObject
+and get back to the StimDef it represents.
+===============================================================================================
+*/
 using System;
 using System.Collections.Generic;
 using System.IO;
