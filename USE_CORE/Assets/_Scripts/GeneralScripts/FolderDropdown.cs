@@ -22,6 +22,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+UI dropdown for choosing a folder (used on config/server selection screens).
+===============================================================================================
+*/
 using UnityEngine;
 using System.Collections.Generic;
 using TMPro;

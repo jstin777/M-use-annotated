@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Coordinates hover effects across a parent and its children.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

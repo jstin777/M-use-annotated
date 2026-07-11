@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Pulses a text element's font size for emphasis (cosmetic UI effect).
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;

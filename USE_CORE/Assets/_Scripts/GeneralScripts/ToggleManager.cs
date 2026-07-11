@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Helper for groups of toggle/checkbox UI controls (mutual exclusion, state readout).
+===============================================================================================
+*/
 using UnityEngine;
 using UnityEngine.UI;
 

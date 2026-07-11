@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Shows/hides a full-screen or region MASK (an occluding overlay) -- used by tasks that need to briefly hide stimuli. Tasks reach it via TrialLevel.MaskFBController.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

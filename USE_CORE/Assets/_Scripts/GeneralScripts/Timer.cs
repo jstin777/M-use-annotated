@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+A single timer instance/behavior used by TimerController (tracks and displays elapsed/remaining time).
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;

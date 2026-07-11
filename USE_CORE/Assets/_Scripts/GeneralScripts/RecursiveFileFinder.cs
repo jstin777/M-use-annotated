@@ -23,6 +23,13 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Utility to search a folder tree for files matching a pattern (used when locating config/resource files).
+===============================================================================================
+*/
 using System.Collections.Generic;
 using System;
 using System.IO;

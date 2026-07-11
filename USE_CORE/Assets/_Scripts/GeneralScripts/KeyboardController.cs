@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+The on-screen touch KEYBOARD used on the init screen for entering text (subject ID etc.) on touchscreen setups without a physical keyboard.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;

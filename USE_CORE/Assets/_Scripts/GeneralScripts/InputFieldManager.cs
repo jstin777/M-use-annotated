@@ -23,6 +23,13 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Helper for text input fields (focus, validation, submit handling) in the setup UI.
+===============================================================================================
+*/
 using UnityEngine;
 using TMPro;
 using System.Collections;

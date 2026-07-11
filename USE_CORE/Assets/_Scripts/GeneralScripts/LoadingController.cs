@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Drives the loading screen shown while a task scene loads/initializes.
+===============================================================================================
+*/
 using UnityEngine;
 using TMPro;
 

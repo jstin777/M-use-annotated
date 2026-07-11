@@ -23,6 +23,13 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Cosmetic: generic hover highlight added to selectable objects (e.g. task icons for human subjects).
+===============================================================================================
+*/
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;

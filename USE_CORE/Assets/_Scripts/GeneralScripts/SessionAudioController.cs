@@ -22,6 +22,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Plays session-level audio: background music on the task-selection screen and general sound effects. Session.SessionAudioController points here.
+===============================================================================================
+*/
 using System;
 using System.IO;
 using UnityEngine;

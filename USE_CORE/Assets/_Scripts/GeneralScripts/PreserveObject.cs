@@ -23,6 +23,13 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Marks a GameObject to survive scene loads (Unity DontDestroyOnLoad) -- keeps shared objects alive as task scenes come and go.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

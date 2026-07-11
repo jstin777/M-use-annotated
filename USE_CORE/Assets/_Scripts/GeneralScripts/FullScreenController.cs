@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Toggles the app between fullscreen and windowed; Session.FullScreenController points here.
+===============================================================================================
+*/
 using UnityEngine;
 
 

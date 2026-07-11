@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Backs the SessionBuilder screen: the drag-and-drop QUEUE of task runs the experimenter assembles before starting. Owns the queue (QueueItems), records each task's results as it finishes (SetTaskData), and manages the task-order UI. Central to how a session's task list is chosen.
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;

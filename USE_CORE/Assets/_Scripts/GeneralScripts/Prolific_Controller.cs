@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Web-build integration with Prolific (the online participant platform): reads study/session/participant IDs from the page URL and redirects the participant back to Prolific's completion page when the session ends.
+===============================================================================================
+*/
 using UnityEngine;
 using System;
 using System.Runtime.InteropServices;
