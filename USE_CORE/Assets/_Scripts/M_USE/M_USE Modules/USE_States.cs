@@ -28,6 +28,71 @@ SOFTWARE.
 
 using System;
 using System.Collections.Generic;
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation added on the 'annotated' branch -- comments only;
+                         no code, logic, or behavior has been changed)
+===============================================================================================
+
+WHAT THIS FILE IS
+-----------------
+The single most important file in M-USE. It defines the two building blocks the ENTIRE
+experiment engine is made of:
+
+   1. State        -- "one thing the experiment can be doing right now"
+                      (e.g. showing a fixation cross, waiting for a choice, giving reward)
+   2. ControlLevel -- a container that owns a set of States and runs exactly ONE of them
+                      at a time, switching between them according to rules you define.
+
+Together they form a "finite state machine" (FSM): a system that is always in exactly one
+state and moves ("transitions") to another state when a specified condition becomes true.
+"Hierarchical" means a State can contain a whole other ControlLevel inside it (its "child
+level"). That nesting is how M-USE builds the three experiment levels:
+
+     Session level  (the whole experimental session)
+       `- one of its States has the Task level as its CHILD  (one task = one block design)
+            `- one of the Task level's States has the Trial level as its CHILD (one trial)
+
+WHERE THIS FILE SITS
+--------------------
+Everything in the Session/Task/Trial templates (USE_ExperimentTemplate_Session/Task/Trial.cs)
+and every task in Assets/_USE_Tasks (e.g. EffortControl_TrialLevel.cs) works by creating
+States and ControlLevels from THIS file and wiring them together.
+
+KEY C# / UNITY CONCEPTS NEEDED HERE (all in docs/04_GLOSSARY.md)
+----------------------------------------------------------------
+* delegate -- a variable that holds a METHOD (a piece of behavior) instead of data. Several
+  methods can be chained onto one delegate with "+="; calling the delegate calls them all.
+  M-USE uses two delegate types (defined near the bottom of this file):
+     VoidDelegate -- stored method(s), no inputs, no return value  -> "things to do"
+     BoolDelegate -- stored method answering true/false            -> "a yes/no question"
+  This is how tasks customize the engine: a task hands the engine tiny methods ("when the
+  Choice state starts, run THIS") and the engine stores them and calls them at the right time.
+* MonoBehaviour -- Unity's base class for components attached to objects in a scene. Unity
+  automatically calls certain methods on every MonoBehaviour:
+     Awake()       -> once, at startup
+     FixedUpdate() -> zero or more times per frame, at a fixed physics rate
+     Update()      -> once per frame
+     LateUpdate()  -> once per frame, after all Updates
+  ControlLevel is a MonoBehaviour, so Unity's own frame loop is what powers the machine.
+* frame -- one cycle of the engine redrawing the screen (typically 60+ per second). The
+  state machine advances once per frame.
+
+THE LIFECYCLE OF A STATE (the mental model to keep)
+---------------------------------------------------
+Every frame in which a State is its level's CurrentState:
+   1. First active frame only -> run its Initialization method(s)
+   2. Run its FixedUpdate / Update / LateUpdate methods (whatever the task attached)
+   3. After LateUpdate, ask each "termination specification" in order:
+         "is your criterion true yet?"  (a BoolDelegate)
+      The FIRST one answering true ends the State: its termination method runs and its
+      designated SUCCESSOR becomes CurrentState. A successor of null means "this whole
+      ControlLevel is finished" (e.g. the trial is over).
+So a task designer's whole job is: create States, attach methods, and connect them with
+SpecifyTermination(...) / AddTimer(...). The engine does everything else.
+===============================================================================================
+*/
+
 using System.Collections.Specialized;
 using UnityEngine;
 using USE_StimulusManagement;
@@ -43,6 +108,12 @@ namespace USE_States
     // ############################################################################################################
     // ############################################################################################################
 
+    // --------------------------------------------------------------------------------------------
+    // THE State CLASS -- "one thing the experiment is doing right now".
+    // A State is a bundle of stored methods (delegates) that its parent ControlLevel calls while
+    // this State is the current one. Tasks never subclass State; they create State objects and
+    // attach behavior to them (see any <Task>_TrialLevel.cs in Assets/_USE_Tasks for examples).
+    // --------------------------------------------------------------------------------------------
     /// <summary>Represents a single State of a ControlLevel, governing activity on each frame during this state.</summary>
 	public class State
 	{
@@ -54,6 +125,12 @@ namespace USE_States
 		/// <summary>The child <see cref="T:State_Namespace.ControlLevel"/> of this <see cref="T:State_Namespace.State"/> (optional).</summary>
 		public ControlLevel ChildLevel;
 
+		// The fields below hold the State's stored behavior. Read "VoidDelegate StateUpdate" as
+		// "the list of things to do every frame while this State is active".
+		// Three flavors of INITIALIZATION exist (see the Add...InitializationMethod methods below):
+		//   Default   -- runs when the State starts, unless the previous State picked a specific one
+		//   Specific  -- an alternative, named initialization that a predecessor can select
+		//   Universal -- ALWAYS runs on every entry, before whichever of the above applies
 		//STATE UPDATE, INITIALIZATION AND TERMINATION CONTROL
 		public List<StateInitialization> StateInitializations;
 		public StateInitialization StateDefaultInitialization;
@@ -116,6 +193,9 @@ namespace USE_States
 		/// <param name="name">The name of the State.</param>
 		/// <remarks>It is recommended that the name parameter be identical to the name of the
 		///  <see cref="T:State_Namespace.State"/>'s variable.</remarks>
+		// Constructor: a brand-new State starts "blank" -- not initialized, not terminated, and all
+		// timing fields set to -1 (M-USE's convention for "has not happened yet"). If a parent
+		// ControlLevel is supplied, the State registers itself on the parent's Available list.
 		public State(string name, ControlLevel parent = null)
 		{
 			StateName = name;
@@ -212,6 +292,19 @@ namespace USE_States
 		}
 
 
+		// --------------------------------------------------------------------------------------------
+		// SpecifyTermination -- THE method that wires the state machine together. Read it as:
+		//   "this State ends when <criterion> becomes true, and then <successorState> runs."
+		//  * terminationCriterion: a yes/no method, checked at the end of every active frame.
+		//  * successorState: the next State -- passing null means "end the whole ControlLevel".
+		//  * optional successorInitName: select one of the successor's NAMED ("specific")
+		//    initializations instead of its default one.
+		//  * optional terminationMethod: something to do at the instant of ending (otherwise the
+		//    State's default termination runs).
+		// The pile of overloads below all accept the same ingredients in different orders. The
+		// Func<State> versions take a method that COMPUTES the successor at termination time --
+		// used when the next state depends on what just happened (e.g. correct vs. error).
+		// --------------------------------------------------------------------------------------------
 		public void SpecifyTermination(BoolDelegate terminationCriterion, State successorState)
 		{
 			string tmp = null;
@@ -289,6 +382,10 @@ namespace USE_States
 			SpecifyTermination(terminationCriterion, successorState, successorInitName, termination);
 		}
 
+		// AddTimer -- the most common termination: "this State lasts <time> seconds, then go to
+		// <successorState>". It is just SpecifyTermination with a stopwatch as the criterion.
+		// The Func<float> overloads look the duration up at check-time (e.g. from a config value)
+		// instead of freezing it when the State is defined.
 		public void AddTimer(float time, State successorState, VoidDelegate termination = null)
 		{
 			SpecifyTermination(() => {
@@ -314,6 +411,10 @@ namespace USE_States
 			}, successorState, termination);
 		}
 
+		// AddChildLevel -- what makes the machine HIERARCHICAL: while this State is active, the
+		// entire child ControlLevel runs inside it (see RunStateUpdate below, which forwards every
+		// frame to the child). E.g. the Session level's task-running State has the Task level as
+		// its child, and the Task level's trial-running State has the Trial level as its child.
 		public void AddChildLevel(ControlLevel child)
 		{
 			child.ParentState = this;
@@ -322,6 +423,17 @@ namespace USE_States
 
 
 
+		// --------------------------------------------------------------------------------------------
+		// FRAME-CYCLE METHODS. Unity calls the parent ControlLevel every frame, and the ControlLevel
+		// calls these three methods on whichever State is current. Each one:
+		//   1. makes sure the State is initialized (does real work on the first active frame only),
+		//   2. runs this State's own stored methods for that phase of the frame,
+		//   3. forwards the call to the child ControlLevel, if there is one (the hierarchy at work).
+		// The "InitializationDelayed" branches handle an optional feature where a State's
+		// initialization is postponed by some seconds after it becomes current.
+		// Termination is only ever checked at the END of the frame (in RunStateLateUpdate), so a
+		// State always runs for at least one whole frame.
+		// --------------------------------------------------------------------------------------------
 		//Update cycle - run self and child FixedUpdate, Update, and LateUpdate,
 		/// <summary>
 		/// Runs the state fixed update. Should not be called directly by users.
@@ -402,6 +514,11 @@ namespace USE_States
 					if (!InitializationDelayed)
 					{
 						RunInitializationMethods();
+						// NOTE (annotation): this null-check tests StateFixedUpdate but the body calls
+						// StateUpdate() -- it appears to be a copy-paste quirk carried over from
+						// RunStateFixedUpdate above. It only matters in the rare "delayed initialization"
+						// case: a State having Update methods but NO FixedUpdate methods would skip its
+						// Update on the first post-delay frame. Left untouched -- annotations change no code.
 						if (StateFixedUpdate != null)
 						{
 							StateUpdate();
@@ -438,6 +555,11 @@ namespace USE_States
 		/// <summary>
 		/// Checks if initialization is needed, and if so runs <see cref="T:State_Namespace.StateInitialization"/> methods. Should not be called directly by users.
 		/// </summary>
+		// CheckInitialization -- runs at the top of every frame-cycle call but does real work only on
+		// the State's FIRST active frame: stamps start times, finalizes the PREVIOUS State's duration
+		// (a State's duration includes its final frame, so it can only be measured once the NEXT
+		// State begins -- see UpdateDurationData), then runs the initialization methods (or schedules
+		// them, if this State uses an initialization delay).
 		void CheckInitialization()
 		{
 			if (!initialized)
@@ -510,6 +632,10 @@ namespace USE_States
 		/// <summary>
 		/// Checks it termination is needed, and if so runs <see cref="T:State_Namespace.StateTerminationSpecification"/> methods.
 		/// </summary>
+		// CheckTermination -- called after LateUpdate each frame. Asks each termination specification
+		// IN THE ORDER THEY WERE ADDED; the first criterion that returns true wins (order matters if
+		// several could be true at once). If no termination was ever specified the State never ends
+		// on its own -- the original in-code comment below warns about exactly that.
 		void CheckTermination()
 		{
 			if (!initialized)
@@ -540,6 +666,11 @@ namespace USE_States
 				termination = () => { };
 			TerminateState(new StateTerminationSpecification(null, successorState, null, termination));
 		}
+		// TerminateState -- the actual hand-over of power: runs termination methods (universal ->
+		// chosen-or-default -> universal-late), records end-of-state timing, tells the parent level
+		// which State is next, and forwards any requested "specific" initialization to that
+		// successor. A null successor terminates the parent ControlLevel itself -- that is how,
+		// e.g., a Trial level signals "this trial is over".
 		void TerminateState(StateTerminationSpecification termSpec)
 		{
 			//if (termSpec.SuccessorInitialization != null)
@@ -609,6 +740,20 @@ namespace USE_States
 	// ############################################################################################################
 	// ############################################################################################################
 
+	// ============================================================================================
+	// THE ControlLevel CLASS -- the container and orchestrator of States.
+	// A ControlLevel owns a set of States and runs exactly ONE at a time (CurrentState).
+	// It is a MonoBehaviour -- a Unity component attached to a scene object -- so Unity itself
+	// calls its Awake/FixedUpdate/Update/LateUpdate methods (defined further down). Only the ONE
+	// level marked isMainLevel is driven directly by Unity; every other level runs because some
+	// parent State forwards the frame calls down the hierarchy (State.RunStateUpdate -> child).
+	// "abstract" means ControlLevel cannot be used directly: a subclass must fill in
+	// DefineControlLevel(). In M-USE those subclasses are the Session, Task, and Trial templates
+	// (USE_ExperimentTemplate_*.cs), which each experimental task then subclasses again.
+	// ACTIVE vs AVAILABLE states: AVAILABLE = every State this level knows about;
+	// ACTIVE = the subset actually in use this run (selectable at runtime by name, which is how
+	// config files can turn optional states on or off without code changes).
+	// ============================================================================================
 	/// <summary>Represents a Control Level of the experimental hierarchy.</summary>
 	/// <remarks>Each ControlLevel contains a number of <see cref="T:State_Namespace.State"/>s, only one of which can run at a time.</remarks>
 	public abstract class ControlLevel : MonoBehaviour
@@ -705,6 +850,10 @@ namespace USE_States
 
 		public bool Paused = true;
 
+		// THE key extension point of all of M-USE: every subclass must fill this method in. This is
+		// where States are created, their methods attached, and their transitions specified.
+		// When you build the Risk Aversion task, most of your code will live inside your
+		// TrialLevel's DefineControlLevel() override.
 		public abstract void DefineControlLevel();
 
 
@@ -917,6 +1066,11 @@ namespace USE_States
 
 
 		//RUN STATEMACHINE
+		// -- Unity's own entry points ----------------------------------------------------------------
+		// Awake runs once when the scene object is created: it builds the level (calling
+		// DefineControlLevel) and enforces the only-one-main-level rule. The try/catch blocks here
+		// and in the three frame methods make a scripting error log loudly instead of silently
+		// freezing the experiment mid-session.
 		void Awake()
 		{
             Debug.Log("Awake " + ControlLevelName);
@@ -1011,6 +1165,9 @@ namespace USE_States
 			CurrentState = state;
 		}
 
+		// These three Run... methods advance the machine one frame-phase at a time: make sure the
+		// level itself is initialized, then forward to the CurrentState (which forwards to any child
+		// level). Level termination, like State termination, is only checked after LateUpdate.
 		public void RunControlLevelFixedUpdate()
 		{
 			if (!Paused)
@@ -1142,6 +1299,11 @@ namespace USE_States
 
 
 
+        // -- Grab-bag utility helpers (not state-machine logic) --------------------------------------
+        // The remaining methods are conveniences used by many levels: color conversion, loading
+        // textures/PNGs from whichever config source is active (built-in Resources, web server, or
+        // local disk -- see Session.UsingDefaultConfigs etc.), building a skybox material (the
+        // background "context" shown during trials), and finding inactive objects in the scene.
         public Color32 ConvertFloatArrayToColor(float[] floats)
         {
             if (floats.Length != 3)
@@ -1260,9 +1422,19 @@ namespace USE_States
 
 	//There are two delegate types, VoidDelegate returns void and is used for the initialization, fixedUpdate, update, and termination delegates.
 	//BoolDelegate returns bool and is used for termination criteria.
+	// A "delegate" declaration creates a TYPE whose variables store methods. Any method with a
+	// matching signature can be assigned, and several can be chained with += (calling the
+	// delegate then calls them all, in the order added).
+	//   VoidDelegate = stored method(s): no inputs, no return value  -> "actions to perform"
+	//   BoolDelegate = stored method answering true/false            -> "a yes/no question"
+	// Task code usually supplies these as "lambdas" -- tiny nameless methods written in place,
+	// e.g.  () => Time.time > 3f   ("answers whether 3 seconds have passed").
 	public delegate void VoidDelegate();
 	public delegate bool BoolDelegate();
 
+	// StateInitialization -- one named way for a State to begin: the method to run, a name that a
+	// predecessor can select it by, and an optional delay (seconds to wait after the State
+	// becomes current before actually initializing).
 	public class StateInitialization
 	{
 		public VoidDelegate InitializationMethod;
@@ -1277,6 +1449,11 @@ namespace USE_States
 		}
 	}
 
+	// StateTerminationSpecification -- one "exit rule" of a State: the yes/no criterion, an
+	// optional method to run on exit, which State follows, and (optionally) which of the
+	// successor's named initializations to trigger. The many constructors below accept the same
+	// ingredients in different orders; the Func<State> versions compute the successor at
+	// termination time ("dynamic successor").
 	public class StateTerminationSpecification
 	{
 		public BoolDelegate TerminationCriterion;
@@ -1362,6 +1539,7 @@ namespace USE_States
 		}
 	}
 
+	// Same idea as StateTerminationSpecification, but for ending a whole ControlLevel.
 	public class ControlLevelTerminationSpecification
 	{
 		public BoolDelegate TerminationCriterion;
@@ -1374,6 +1552,9 @@ namespace USE_States
 	}
 
 
+	// StateTimingInfo -- the timestamps recorded for every State activation; this is the raw
+	// material for the timing columns in the data files. "Relative" times are measured from the
+	// parent level's reference start time; -1 means "has not happened yet".
 	public class StateTimingInfo
 	{
 		public int StartFrame { get; set; }

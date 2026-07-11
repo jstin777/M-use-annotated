@@ -23,6 +23,27 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+This file looks empty, but it is load-bearing. The line
+    ": ControlLevel_Session_Template"  means  "inherits from" --
+this class IS the generic session engine (defined in USE_ExperimentTemplate_Session.cs),
+with nothing added or changed.
+
+Why does it exist at all? Unity will only attach a script to a scene object when the FILE
+name matches the CLASS name, so the template class (whose file is named
+USE_ExperimentTemplate_Session.cs) cannot be placed in a scene directly. This small,
+correctly-named subclass gives Unity an attachable component.
+
+And it is attached: an object in the master scene (_USE_Session/_TaskSelection.unity)
+references this script (verified via the script's GUID in that scene file). That attachment
+is what boots the whole experiment -- Unity calls Awake() on it (inherited from
+ControlLevel in USE_States.cs), which initializes the Session control level, whose
+isMainLevel frame loop then drives everything else in M-USE.
+===============================================================================================
+*/
 using USE_ExperimentTemplate_Session;
 
 public class M_USE_ControlLevel_Session : ControlLevel_Session_Template

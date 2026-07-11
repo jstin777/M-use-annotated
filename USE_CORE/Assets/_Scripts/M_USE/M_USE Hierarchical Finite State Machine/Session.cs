@@ -25,6 +25,32 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The global "switchboard" of a running M-USE build. "static class" means there is exactly ONE
+Session -- never created, never destroyed -- and any script anywhere can read or write
+Session.<something> without being handed a reference. Nearly every module and task file talks
+to the rest of the system through the fields collected here.
+
+Think of it as the whiteboard in mission control: whoever needs the EventCodeManager, the
+currently-running TrialLevel, the data paths, or the "are we storing data?" flags looks here.
+
+WHY IT EXISTS
+-------------
+Without it, every object would need references to dozens of other objects passed along
+chains of constructors. The tradeoff (worth knowing as you learn): global state makes code
+much shorter but hides who-depends-on-whom. docs/08_DESIGN_NOTES.md will discuss this.
+
+WHO FILLS IT IN
+---------------
+Mostly the session-startup code (SetupSession_Level.cs and USE_ExperimentTemplate_Session.cs)
+as the various modules are created; after that, everyone else just reads it.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using SelectionTracking;
 using UnityEngine;
@@ -41,6 +67,9 @@ using USE_UI;
 public static class Session
 {
 
+    // -- Web-experiment (browser build) support --------------------------------------------------
+    // Prolific is an online participant-recruitment platform. When M-USE runs as a web build,
+    // these parameters arrive via the page URL and identify the study, session, and participant.
     public static Prolific_Controller Prolific_Controller_Session;
 
     public static string StudyID_Param = ""; //Set to "nonprolific" for it to NOT send to prolific upon completion
@@ -67,10 +96,15 @@ public static class Session
         }
     }
 
+    // -- Where experiment configuration comes from; exactly one of these three is true ----------
+    // Default = built-in configs bundled inside the build (Resources folder);
+    // Local   = a config folder on this computer (the typical lab setup);
+    // Server  = configs downloaded from a web server (web builds).
     public static bool UsingDefaultConfigs;
     public static bool UsingLocalConfigs;
     public static bool UsingServerConfigs;
 
+    // -- Whether/where data files get written: locally, to a server, both, or neither -----------
     public static bool StoringDataLocally;
     public static bool StoringDataOnServer;
     public static bool StoreData
@@ -91,6 +125,11 @@ public static class Session
 
 
 
+    // -- References to the live module objects, filled in during session startup ----------------
+    // Each module is annotated in its own file; the names are descriptive: audio, timers, the
+    // experimenter's second-screen display, data-file controllers, input trackers (MouseTracker,
+    // and GazeTracker/Tobii for eye tracking), event codes, serial-port / SyncBox neurophysiology
+    // hardware, selection tracking, and so on.
     public static FullScreenController FullScreenController;
     public static SessionAudioController SessionAudioController;
     public static TimerController TimerController;
@@ -140,6 +179,10 @@ public static class Session
 
     public static SelectionTracker SelectionTracker;
 
+    // -- The three levels of the running state-machine hierarchy --------------------------------
+    // SessionLevel exists for the entire run; TaskLevel and TrialLevel point at whichever task is
+    // CURRENTLY running and are swapped out each time a new task starts. SessionDef holds the
+    // settings read from the session config file.
     public static ControlLevel_Session_Template SessionLevel;
     public static ControlLevel_Task_Template TaskLevel;
     public static ControlLevel_Trial_Template TrialLevel;
@@ -150,6 +193,7 @@ public static class Session
 
 
 
+    // A "static constructor" runs automatically, once, the first time any code touches Session.
     static Session()
     {
         TargetObjects = new List<GameObject>();
@@ -167,6 +211,7 @@ public static class Session
     }
 
 
+    // Zero-pads a number to 4 digits (7 -> "0007") so that file names sort in order.
     public static string GetNiceIntegers(int desiredNum)
     {
         if (desiredNum >= 999)

@@ -23,10 +23,24 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Two tiny shared "data classes" -- classes that just carry a few values and have essentially no
+behavior. They live in their own namespace (USE_ExperimentTemplate_Classes) so that any level
+or task can use them by adding "using USE_ExperimentTemplate_Classes;" at the top of a file.
+===============================================================================================
+*/
 using UnityEngine;
 
 namespace USE_ExperimentTemplate_Classes 
 {
+    // EventCode -- one entry from a task's event-code config file. Event codes are small integers
+    // sent to neural-recording hardware at meaningful moments (stimulus on, choice made, reward
+    // delivered...) so neural data can later be aligned with behavior. A code is either a single
+    // fixed Value or a Range of values: GetRangedValue(n) returns the n-th code within the range,
+    // clamping at the top of the range (with a warning) if n is too large.
     public class EventCode
     {
         public int? Value;
@@ -49,6 +63,11 @@ namespace USE_ExperimentTemplate_Classes
     }
     
     
+    // Reward -- a reward specification: how many reward units to deliver (NumReward -- e.g. drops
+    // of juice or points) and the Probability (0 to 1) that the reward is delivered at all.
+    // * Directly relevant to your planned Risk Aversion task: probabilistic reward is already a
+    //   built-in concept in M-USE. A "risky option" is essentially a Reward with Probability < 1
+    //   and a larger NumReward, versus a "safe option" with Probability = 1 and a smaller one.
     public class Reward
     {
         public int NumReward;
