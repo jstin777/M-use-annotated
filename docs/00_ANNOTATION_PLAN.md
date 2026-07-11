@@ -92,7 +92,7 @@ edited (an added comment would be copied into every generated task).
 - [x] **B22** — `07_BUILD_RISK_AVERSION_TASK.md`
 
 **Finish**
-- [ ] **B23** — Final checklist update, `docs/CHANGELOG.md`, verification that master is untouched and no executable code changed
+- [x] **B23** — Final checklist update, `docs/CHANGELOG.md`, verification that master is untouched and no executable code changed
 
 ## 4. Coverage checklist (every in-scope C# file)
 
