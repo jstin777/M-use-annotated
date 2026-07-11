@@ -23,6 +23,27 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+A visual working-memory task. A SAMPLE stimulus is shown and must be remembered; after a
+delay (optionally filled with distractors) a SEARCH array appears and the subject must pick
+the stimulus that matches the remembered sample. Reward via the token bar.
+
+Trial states: InitTrial -> DisplaySample -> DisplayDistractors -> SearchDisplay -> SelectionFeedback -> TokenFeedback -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  WorkingMemory_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  WorkingMemory_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  WorkingMemory_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: the per-trial state machine (the task's core behavior).
+===============================================================================================
+*/
 using ConfigDynamicUI;
 using System.Collections.Generic;
 using UnityEngine;

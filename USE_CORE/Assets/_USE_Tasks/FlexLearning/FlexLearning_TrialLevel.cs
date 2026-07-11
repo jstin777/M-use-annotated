@@ -23,6 +23,27 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+A flexible / reversal-learning task: the subject learns by trial-and-error which stimulus
+is rewarded (feature-based reward), and the rewarded rule can change across blocks so
+learning must be re-acquired. Tracks running accuracy and reaction time.
+
+Trial states: InitTrial -> SearchDisplayDelay -> SearchDisplay -> SelectionFeedback -> TokenFeedback -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  FlexLearning_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  FlexLearning_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  FlexLearning_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: the per-trial state machine (the task's core behavior).
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using USE_States;

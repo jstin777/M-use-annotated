@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Helper for WhatWhenWhere: tracks the required touch ORDER, checks each selection against the next-expected item, and reports progress/errors to the trial level.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;

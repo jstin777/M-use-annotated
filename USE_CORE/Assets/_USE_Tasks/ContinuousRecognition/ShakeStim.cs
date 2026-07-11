@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Helper for ContinuousRecognition: animates a stimulus with a shaking motion (an attention-drawing / difficulty manipulation).
+===============================================================================================
+*/
 using UnityEngine;
 using Random = UnityEngine.Random;
 

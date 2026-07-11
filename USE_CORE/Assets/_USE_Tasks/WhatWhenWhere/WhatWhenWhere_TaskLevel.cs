@@ -23,6 +23,27 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+A sequence-memory task: the subject must touch several stimuli in a specific ORDER
+(CorrectObjectTouchOrder) -- i.e. remember what, when, and where. An error threshold governs
+how many mistakes are tolerated. A helper SequenceManager tracks progress through the order.
+
+Trial states: InitTrial -> ChooseStimulus -> FlashNextCorrectStim -> SelectionFeedback -> SliderFlashingFeedback -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  WhatWhenWhere_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  WhatWhenWhere_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  WhatWhenWhere_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: block-level logic and summary reporting.
+===============================================================================================
+*/
 using WhatWhenWhere_Namespace;
 using System;
 using System.Collections.Generic;

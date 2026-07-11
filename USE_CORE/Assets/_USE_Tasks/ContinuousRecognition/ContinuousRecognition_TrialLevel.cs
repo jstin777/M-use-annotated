@@ -24,6 +24,27 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+A continuous-recognition memory task: stimuli appear across a long run of trials and the
+subject must indicate which they have SEEN BEFORE (old) vs which are new. Reward scales over
+trials; options for shaking stimuli / starfield background / find-all-stimuli variants.
+
+Trial states: InitTrial -> DisplayStims -> ChooseStim -> TouchFeedback -> TokenUpdate -> DisplayResults -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  ContinuousRecognition_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  ContinuousRecognition_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  ContinuousRecognition_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: the per-trial state machine (the task's core behavior).
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;

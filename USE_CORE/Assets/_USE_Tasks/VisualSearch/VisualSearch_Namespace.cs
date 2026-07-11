@@ -23,6 +23,27 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+A classic visual-search task: an array of stimuli appears and the subject must find and
+select the TARGET among distractors. FeatureSimilarity lets the target be made more/less
+similar to distractors to vary difficulty.
+
+Trial states: InitTrial -> SearchDisplay -> SearchDisplayDelay -> SelectionFeedback -> TokenFeedback -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  VisualSearch_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  VisualSearch_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  VisualSearch_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: the data definitions.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using USE_Def_Namespace;
