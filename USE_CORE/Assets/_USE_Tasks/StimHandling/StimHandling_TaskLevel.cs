@@ -24,6 +24,27 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+A DEMO / TEST task, not a behavioral paradigm: it cycles stimulus GROUPS on and off to
+demonstrate (and let developers verify) the StimGroup show/hide machinery. Useful to read as
+a minimal example of manipulating stimuli across states.
+
+Trial states: StartScreen -> SetGroupAActive -> SetGroupBActiveAndInactive -> SetGroupC_Stim0Active -> SetGroupC_Stim1ActiveAndInactive -> SetGroupsAandCInactive
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  StimHandling_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  StimHandling_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  StimHandling_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: block-level logic and summary reporting.
+===============================================================================================
+*/
 using USE_ExperimentTemplate_Task;
 
 public class StimHandling_TaskLevel : ControlLevel_Task_Template

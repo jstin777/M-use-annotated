@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Helper for KeepTrack: spawns and moves the tracked/distractor objects and reports which one was selected.
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;

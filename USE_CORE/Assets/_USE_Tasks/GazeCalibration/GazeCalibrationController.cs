@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Coordinates gaze calibration across the session: holds the GazeCalibration task/trial levels, decides when calibration runs (session start or mid-task), swaps data paths, and applies/stores the resulting calibration. Referenced throughout the session and trial templates as Session.GazeCalibrationController.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Helper for KeepTrack: draws the animated 'Pac-Man' style object (the opening/closing mouth animation).
+===============================================================================================
+*/
 using UnityEngine;
 using UnityEngine.UI;
 

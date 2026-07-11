@@ -1,3 +1,23 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+An audio-visual task: options are displayed, an audio cue is played, and after a wait the
+subject chooses -- used for audio-visual association / matching paradigms.
+
+Trial states: InitTrial -> Preparation -> DisplayOptions -> PlayAudio -> WaitPeriod -> PlayerChoice -> Feedback -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  AudioVisual_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  AudioVisual_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  AudioVisual_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: block-level logic and summary reporting.
+===============================================================================================
+*/
 using USE_ExperimentTemplate_Task;
 using AudioVisual_Namespace;
 using UnityEngine;

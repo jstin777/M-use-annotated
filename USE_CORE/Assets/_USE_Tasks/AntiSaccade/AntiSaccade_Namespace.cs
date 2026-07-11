@@ -24,6 +24,28 @@ SOFTWARE.
 
 
  
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+An anti-saccade / cueing task (eye-tracking oriented): an alerting cue and a spatial cue
+precede a briefly-flashed, then masked, target; the subject responds according to the
+anti-saccade rule. The rich cue/delay/mask state sequence supports attention and inhibition
+measures.
+
+Trial states: InitTrial -> PreCue -> AlertCue -> AlertCueDelay -> SpatialCue -> SpatialCueDelay -> DisplayTarget -> Mask -> PostMaskDelay -> ChooseStim -> Feedback -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  AntiSaccade_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  AntiSaccade_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  AntiSaccade_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: the data definitions.
+===============================================================================================
+*/
 using UnityEngine;
 using USE_StimulusManagement;
 using USE_Def_Namespace;

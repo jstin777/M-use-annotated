@@ -23,6 +23,27 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+A touch/hold-response task (THR): the subject must SELECT a go-object while AVOIDING a
+no-go object -- a basic go/no-go response-inhibition paradigm with reward for correct
+selections.
+
+Trial states: InitTrial -> AvoidObject -> SelectObject -> Feedback -> Reward -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  THR_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  THR_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  THR_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: the data definitions.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using USE_StimulusManagement;
 using USE_Def_Namespace;

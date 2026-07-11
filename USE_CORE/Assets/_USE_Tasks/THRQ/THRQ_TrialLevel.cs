@@ -1,3 +1,23 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+A simpler variant of THR (no avoid-object stage): initiate, select the object, get
+feedback and reward. Often used as a quick training / baseline touch task.
+
+Trial states: InitTrial -> SelectObject -> Feedback -> Reward -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  THRQ_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  THRQ_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  THRQ_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: the per-trial state machine (the task's core behavior).
+===============================================================================================
+*/
 using System.Collections.Generic;
 using ConfigDynamicUI;
 using THRQ_Namespace;

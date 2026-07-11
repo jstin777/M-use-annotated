@@ -24,6 +24,26 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+A temporal-order-judgement task: two (or more) stimuli appear with small timing offsets
+and the subject reports which came first -- a psychophysics paradigm for perceived timing.
+
+Trial states: InitTrial -> FixationCross -> Display -> PostDisplayDelay -> Response -> Feedback
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  TemporalOrderJudgement_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  TemporalOrderJudgement_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  TemporalOrderJudgement_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: block-level logic and summary reporting.
+===============================================================================================
+*/
 using USE_Settings;
 using USE_StimulusManagement;
 using USE_ExperimentTemplate_Task;

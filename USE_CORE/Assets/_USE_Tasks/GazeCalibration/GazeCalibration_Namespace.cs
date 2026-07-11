@@ -23,6 +23,28 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS TASK IS
+-----------------
+The eye-tracker CALIBRATION 'task' (not a behavioral paradigm). The subject fixates a
+target that shrinks at each screen location; gaze samples are collected and a calibration is
+computed and confirmed. It runs as a real task so it can reuse the framework, and is invoked
+by the session's gaze-calibration states and the GazeCalibrationController.
+
+Trial states: Init -> Blink -> Shrink -> CollectData -> Reward -> ApplyCalibration -> ConfirmResults -> ITI
+
+FILE ROLES (same 3-file pattern as every task -- see EffortControl for the fully-annotated
+reference, and docs/06_ANATOMY_OF_A_TASK.md):
+  GazeCalibration_Namespace.cs  -- data defs (TaskDef/BlockDef/TrialDef/StimDef subclasses).
+  GazeCalibration_TaskLevel.cs  -- per-block setup + summary/report hooks + BlockData columns.
+  GazeCalibration_TrialLevel.cs -- the trial state machine (DefineControlLevel) + TrialData columns.
+
+THIS FILE: the data definitions.
+===============================================================================================
+*/
 using System;
 using System.Collections.Generic;
 using UnityEngine;
