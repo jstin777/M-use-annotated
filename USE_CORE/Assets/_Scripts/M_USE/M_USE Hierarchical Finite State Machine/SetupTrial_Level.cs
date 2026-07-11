@@ -24,6 +24,18 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+HONEST NOTE: this file is UNUSED boilerplate. It is exactly what Unity generates when you
+create a new C# script (an empty MonoBehaviour with empty Start/Update methods) and, unlike
+SetupSession_Level or SetupTask_Level, it is not a ControlLevel and nothing in the codebase
+references it. There is no "SetupTrial level" -- trial setup happens inside the Trial
+template's own SetupTrial STATE (see USE_ExperimentTemplate_Trial.cs). Kept untouched
+because annotations delete nothing.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

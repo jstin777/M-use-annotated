@@ -24,6 +24,55 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The TRIAL LEVEL template -- the base class (ControlLevel_Trial_Template) that every task's
+<Task>_TrialLevel.cs inherits from. THIS IS THE CLASS YOUR RISK AVERSION TRIAL CODE WILL
+EXTEND, and the file most worth understanding deeply.
+
+It runs as the child of the Task level's RunBlock state and loops over the trials of the
+current block. The framework supplies the scaffolding states; each task inserts ITS OWN
+states in the middle:
+
+  LoadTrialTextures -> LoadTrialStims -> SetupTrial -> [ THE TASK'S OWN STATES ] -> FinishTrial
+        ^                                                (defined in the task's                |
+        |                                                 DefineControlLevel())               |
+        +---------------------(more trials left in block)-------------------------------------+
+                               (last trial / block-end criterion met -> level ends,
+                                returning control to the Task level)
+
+  * LoadTrialTextures : bumps the trial counters, picks WHICH TrialDef to run next
+                        (DetermineCurrentTrialDefIndex -- sequential by default, or
+                        "adaptive" difficulty), optionally loads task-specific files.
+  * LoadTrialStims    : creates per-trial data files and loads this trial's StimGroups
+                        (the task fills TrialStims inside DefineTrialStims()).
+  * SetupTrial        : resets per-trial variables and feedback controllers; its
+                        termination snapshot marks every active object in the task scene.
+  * [task states]     : the actual experiment -- show stimuli, collect the choice, give
+                        feedback, deliver reward. The task wires SetupTrial's termination
+                        into its first state and its last state into FinishTrial.
+  * FinishTrial       : decides what happens next (block-end rules / forced end / next
+                        trial), writes the trial's data, destroys the trial's stimuli.
+  * Delay             : a reusable "wait" state -- call SetDelayState(nextState, seconds)
+                        then transition into Delay; it forwards automatically.
+  * GazeCalibration   : optional mid-task eye-tracker recalibration detour (AbortCode 7).
+
+TOOLS THE FRAMEWORK HANDS EVERY TASK (already wired up)
+-------------------------------------------------------
+ * Feedback controllers: TouchFBController (touch accuracy feedback), AudioFBController,
+   HaloFBController (glow around chosen object), TokenFBController (token/points bar),
+   SliderFBController, MaskController, DialogueController.
+ * SelectionHandler / OngoingSelection: unified mouse/touch/gaze choice detection.
+ * TrialData / FrameData: data files -- tasks add their own columns in DefineTrialData.
+ * AbortCodeDict: standard codes recorded when a trial ends abnormally.
+ * ScoreCoroutine, chooseReward (probabilistic reward! see below), Score display, and
+   assorted GameObject helpers near the bottom.
+===============================================================================================
+*/
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -165,6 +214,10 @@ namespace USE_ExperimentTemplate_Trial
             return (T)TrialDefs[CurrentTrialDefIndex];
         }
         
+        // Picks which TrialDef the next trial uses. Default style: trial N of the block uses
+        // TrialDefs[N] in order. "adaptive": pick randomly among the TrialDefs whose
+        // DifficultyLevel matches the current staircase level (see the Task level's
+        // DetermineTrialDefDifficultyLevel).
         public int DetermineCurrentTrialDefIndex()
         {
             switch (TrialDefSelectionStyle)
@@ -224,6 +277,10 @@ namespace USE_ExperimentTemplate_Trial
         }
 
 
+        // DefineTrialLevel -- called by the TASK level during its setup. Builds the scaffolding
+        // states described in the header, then -- crucially -- calls the task's own
+        // DefineControlLevel() (bottom of this method) so the task can add its states and wire
+        // them between SetupTrial and FinishTrial. Finally the TrialData file is defined/created.
         public void DefineTrialLevel()
         {
             Session.TrialLevel = this;
@@ -405,6 +462,10 @@ namespace USE_ExperimentTemplate_Trial
                 }
                     );
             }
+            // FinishTrial's four exit rules, checked in order: block-end criterion met -> end level;
+            // experimenter forced block end -> end level; more trials left -> loop to next trial;
+            // that was the last trial -> end level. (Ending the level = "block finished" to the Task
+            // level above.)
             FinishTrial.SpecifyTermination(() => CheckBlockEnd(), () => null);
             FinishTrial.SpecifyTermination(() => CheckForcedBlockEnd(), () => null);
             FinishTrial.SpecifyTermination(() => TrialCount_InBlock < TrialDefs.Count - 1, LoadTrialTextures);
@@ -522,6 +583,8 @@ namespace USE_ExperimentTemplate_Trial
             ScoreText.color = startingColor;
         }
 
+        // Optional ultrasonic-stimulation support (sonication via the SyncBox hardware) -- only
+        // relevant for neurostimulation experiments; safely ignorable for most tasks.
         public IEnumerator StimulationCoroutine()
         {
             if (StimulatedThisTrial)
@@ -593,6 +656,9 @@ namespace USE_ExperimentTemplate_Trial
             TrialStimsLoaded = true;
         }
 
+        // Helper for the reusable Delay state: call SetDelayState(nextState, seconds) and then
+        // transition into Delay; after the duration it forwards to nextState automatically.
+        // Handy for inter-trial intervals and feedback pauses.
         protected void SetDelayState(State stateAfterDelay, float duration)
         {
             StateAfterDelay = stateAfterDelay;
@@ -667,11 +733,15 @@ namespace USE_ExperimentTemplate_Trial
         }
 
        
+        // Tasks override this to end a block early (e.g. after a run of correct choices reaches
+        // a learning criterion). Default: never end early -- run all TrialDefs in the block.
         protected virtual bool CheckBlockEnd()
         {
             return false;
         }
 
+        // Tasks override this to fill TrialStims with the StimGroups this trial needs; the
+        // framework then loads them during LoadTrialStims (see HandleLoadingStims above).
         protected virtual void DefineTrialStims()
         {
 
@@ -809,6 +879,12 @@ namespace USE_ExperimentTemplate_Trial
             return pvPosition;
         }
 
+        // * chooseReward -- PROBABILISTIC REWARD SELECTION, built in. Given an array of Reward
+        //   specs (each = NumReward units with Probability p, see USE_ExperimentTemplate_Classes),
+        //   it draws a random number and returns how many reward units to actually deliver.
+        //   For your Risk Aversion task, this method IS the risky-option mechanic: a risky choice
+        //   maps to e.g. {NumReward: 4, Probability: 0.5} and a safe choice to
+        //   {NumReward: 2, Probability: 1.0}.
         public int chooseReward(Reward[] rewards)
         {
             float totalProbability = 0;
@@ -916,6 +992,8 @@ namespace USE_ExperimentTemplate_Trial
         }
 
 
+        // Tasks override this to zero out their per-trial bookkeeping; the framework calls it
+        // automatically at the start of every SetupTrial.
         public virtual void ResetTrialVariables()
         {
 
