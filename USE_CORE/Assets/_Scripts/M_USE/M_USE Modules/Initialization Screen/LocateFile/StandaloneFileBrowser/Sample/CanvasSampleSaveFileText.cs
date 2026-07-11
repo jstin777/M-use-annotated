@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+THIRD-PARTY (bundled): file-browser demo -- unused by M-USE.
+===============================================================================================
+*/
 using System.IO;
 using System.Text;
 using System.Runtime.InteropServices;

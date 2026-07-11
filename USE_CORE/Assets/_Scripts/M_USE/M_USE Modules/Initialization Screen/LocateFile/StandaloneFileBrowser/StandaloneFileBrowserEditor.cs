@@ -1,5 +1,12 @@
 #if UNITY_EDITOR
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+THIRD-PARTY (bundled): file-dialog implementation used inside the Unity Editor.
+===============================================================================================
+*/
 using System;
 using UnityEditor;
 

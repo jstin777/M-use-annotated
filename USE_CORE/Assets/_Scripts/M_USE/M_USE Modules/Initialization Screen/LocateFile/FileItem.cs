@@ -25,6 +25,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+One row/entry in the init screen's file-list UI (name + selection behavior).
+===============================================================================================
+*/
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

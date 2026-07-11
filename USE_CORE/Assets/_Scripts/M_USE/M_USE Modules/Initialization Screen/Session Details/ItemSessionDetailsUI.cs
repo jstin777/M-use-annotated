@@ -25,6 +25,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+UI widget for one session-details form field (label + input box).
+===============================================================================================
+*/
 using UnityEngine;
 using UnityEngine.UI;
 

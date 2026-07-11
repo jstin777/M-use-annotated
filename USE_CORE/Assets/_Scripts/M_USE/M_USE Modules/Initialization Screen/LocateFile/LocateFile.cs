@@ -23,6 +23,19 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The FOLDER PICKER used on the startup (init) screen: remembers and resolves the important
+folder locations ("Config Folder", "Data Folder"...) across runs via Unity PlayerPrefs,
+opens the native OS folder-picking dialog (through the bundled StandaloneFileBrowser
+library), and offers path-search helpers (FindFilePathInExternalFolder) that the config
+loader uses to find files matching a search pattern inside the chosen folders.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using System.IO;

@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Small helper that lets a hotkey focus/select a UI element (used by the ConfigUI demo).
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;

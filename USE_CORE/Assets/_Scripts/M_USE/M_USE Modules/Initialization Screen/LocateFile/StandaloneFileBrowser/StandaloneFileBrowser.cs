@@ -1,3 +1,13 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+THIRD-PARTY (bundled): the open-source "UnityStandaloneFileBrowser" library -- native
+open-file/save-file/folder dialogs for Windows/Mac/Linux builds. M-USE mainly calls
+OpenFolderPanel from LocateFile.cs. Left as-is apart from this note; the per-platform
+implementations live in the sibling files.
+===============================================================================================
+*/
 using System;
 
 namespace SFB {

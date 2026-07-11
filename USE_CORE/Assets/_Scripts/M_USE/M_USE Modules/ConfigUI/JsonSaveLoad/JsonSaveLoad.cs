@@ -49,6 +49,14 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Small generic helper for saving/loading objects as JSON files (used for config UI presets
+and similar persistence). Wraps Unity's JsonUtility with file I/O.
+===============================================================================================
+*/
 using UnityEngine;
 using UnityEditor;
 using System.Collections;

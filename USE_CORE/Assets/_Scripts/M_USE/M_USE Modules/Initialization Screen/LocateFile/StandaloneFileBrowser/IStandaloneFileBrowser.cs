@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+THIRD-PARTY (bundled): the interface each platform implementation of the file browser fulfills.
+===============================================================================================
+*/
 using System;
 
 namespace SFB {

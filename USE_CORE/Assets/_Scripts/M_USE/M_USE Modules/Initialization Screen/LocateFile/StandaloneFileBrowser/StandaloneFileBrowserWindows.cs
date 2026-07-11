@@ -1,5 +1,12 @@
 #if UNITY_STANDALONE_WIN
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+THIRD-PARTY (bundled): Windows native file-dialog implementation.
+===============================================================================================
+*/
 using System;
 using System.IO;
 using System.Windows.Forms;

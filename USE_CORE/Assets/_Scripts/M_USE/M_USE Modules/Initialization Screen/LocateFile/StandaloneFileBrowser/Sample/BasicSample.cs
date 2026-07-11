@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+THIRD-PARTY (bundled): demo scene script for the file browser -- unused by M-USE.
+===============================================================================================
+*/
 using System.Collections;
 using UnityEngine;
 using SFB;

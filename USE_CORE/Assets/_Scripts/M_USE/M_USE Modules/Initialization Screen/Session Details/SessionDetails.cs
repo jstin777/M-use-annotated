@@ -24,6 +24,15 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Holds the session-details form shown at startup (Subject ID, Age, and similar fields):
+the list of items, their current values, and validation. The values end up in the Session
+switchboard (e.g. Session.SubjectID) and in data file names.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

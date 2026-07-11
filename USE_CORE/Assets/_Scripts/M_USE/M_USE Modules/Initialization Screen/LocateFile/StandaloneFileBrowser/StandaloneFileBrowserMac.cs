@@ -1,5 +1,12 @@
 #if UNITY_STANDALONE_OSX
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+THIRD-PARTY (bundled): macOS native file-dialog implementation.
+===============================================================================================
+*/
 using System;
 using System.Runtime.InteropServices;
 

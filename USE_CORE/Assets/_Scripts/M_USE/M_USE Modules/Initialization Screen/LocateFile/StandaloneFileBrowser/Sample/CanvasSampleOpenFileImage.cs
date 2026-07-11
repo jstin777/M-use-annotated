@@ -1,3 +1,10 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+THIRD-PARTY (bundled): file-browser demo -- unused by M-USE.
+===============================================================================================
+*/
 using System.Text;
 using System.Collections;
 using System.Collections.Generic;
