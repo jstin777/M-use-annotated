@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Running session totals on the experimenter display (trials completed, reward given, etc.).
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

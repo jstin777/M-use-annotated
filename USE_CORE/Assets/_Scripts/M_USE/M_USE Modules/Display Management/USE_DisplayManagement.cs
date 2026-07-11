@@ -24,6 +24,15 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Manages the multiple screens M-USE can drive at once (participant display + experimenter
+display + optional mirror), activating the right Unity "displays" and cameras for the current
+build.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

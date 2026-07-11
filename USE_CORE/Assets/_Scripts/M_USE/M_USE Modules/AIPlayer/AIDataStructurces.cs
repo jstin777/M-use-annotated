@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Data structures exchanged with an external AI agent (observation/action message formats). (Filename is misspelled in the original 'Structurces' -- left as-is; renaming would break Unity's .meta link.)
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+TCP link between the AIPlayer and an external decision agent (sends observations, receives actions).
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

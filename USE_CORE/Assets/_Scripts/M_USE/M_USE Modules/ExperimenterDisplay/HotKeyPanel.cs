@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Lists and handles the experimenter keyboard shortcuts (end trial/block/task, pause, etc.).
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using System;

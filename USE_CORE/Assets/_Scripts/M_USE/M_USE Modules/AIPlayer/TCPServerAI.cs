@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+The TCP server side that an external AI agent connects to; relays observations/actions to AIPlayer.
+===============================================================================================
+*/
 using System;
 using System.Collections; 
 using System.Collections.Generic; 

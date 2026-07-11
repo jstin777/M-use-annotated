@@ -24,6 +24,18 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+An automated "player" that can drive a task instead of a human/animal -- it injects
+simulated choices through the InputBroker. Used for testing tasks and for AI/model-in-the-
+loop experiments. Can run a built-in policy or connect to an external agent over TCP
+(AIPlayerTCP / TCPServerAI), exchanging observations and actions (AIDataStructurces).
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

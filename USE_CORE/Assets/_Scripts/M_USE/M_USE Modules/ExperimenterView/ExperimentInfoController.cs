@@ -30,6 +30,13 @@ SOFTWARE.
 // (2) start the game on the subject display
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Controls the experiment-info readout in the experimenter view (higher-level status text).
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;

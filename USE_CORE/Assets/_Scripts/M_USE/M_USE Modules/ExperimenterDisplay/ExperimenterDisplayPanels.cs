@@ -25,6 +25,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Base/shared logic for the experimenter-display panels (layout, show/hide).
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 #if (!UNITY_WEBGL)

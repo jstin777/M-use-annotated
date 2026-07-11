@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Current-block summary on the experimenter display (block number, block performance).
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using System;

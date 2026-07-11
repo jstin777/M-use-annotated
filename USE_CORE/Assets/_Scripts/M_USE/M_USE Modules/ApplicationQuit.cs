@@ -24,6 +24,15 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Handles a clean shutdown at the end of a session: closing hardware ports, and quitting the
+right way for each build type -- stop Play mode in the Editor, close the app in a desktop
+build, or redirect the browser tab in a web build. Called from the session's final state.
+===============================================================================================
+*/
 using UnityEngine;
 
 public class ApplicationQuit : MonoBehaviour

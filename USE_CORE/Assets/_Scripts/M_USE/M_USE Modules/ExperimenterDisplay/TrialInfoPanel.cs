@@ -25,6 +25,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Current-trial details on the experimenter display (trial number, condition, outcome).
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using System;

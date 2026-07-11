@@ -27,6 +27,17 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The EXPERIMENTER'S SECOND-SCREEN dashboard controller: assembles the panels the experimenter
+watches while a subject works -- a live copy of the participant's view plus session/block/
+trial info, the log, and hotkeys. The individual panels are the sibling files below.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 

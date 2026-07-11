@@ -24,6 +24,28 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The BASE "Def" CLASSES -- the master list of every setting M-USE reads from config files at
+the session, task, and block levels. THREE classes, and they are worth browsing when you
+build a task because every field here is a knob you can set in a config file:
+
+ * SessionDef -- session-wide settings: IsHuman, which tasks to run (TaskMappings), whether
+                 the eye tracker / serial port / SyncBox / event codes / flash panels are
+                 active, reward hardware parameters, timeouts, display options, and more.
+ * TaskDef    -- task-wide settings that apply to a whole task (light intensity, shotgun
+                 radius, results-screen duration, etc.). Each task SUBCLASSES this in its
+                 <Task>_Namespace.cs to add task-specific fields.
+ * BlockDef   -- per-block settings (how many/which trials, block-end rules, reward
+                 parameters for the block...). Also subclassed per task.
+These are populated by the config parser (ImportSettings_Level) reading the matching
+"SingleType" (TaskDef/SessionDef) or "Array" (BlockDef list) config files.
+===============================================================================================
+*/
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -34,6 +56,8 @@ using USE_ExperimentTemplate_Trial;
 
 namespace USE_Def_Namespace
 {
+    // SessionDef -- one per session, parsed from the SessionConfig file. Browse the fields to
+    // see everything you can control session-wide.
     public class SessionDef
     {
         /// <summary>
@@ -223,6 +247,9 @@ namespace USE_Def_Namespace
 
     }
 
+    // TaskDef -- the base task-settings class. YOUR RISK AVERSION TASK will subclass this (in
+    // its _Namespace.cs) to add fields like reward magnitudes or option probabilities that you
+    // then set from the task's TaskDef config file.
     public class TaskDef
     {
         /// <summary>
@@ -323,6 +350,9 @@ namespace USE_Def_Namespace
 
     }
 
+    // BlockDef -- the base per-block class, also subclassed per task. A block groups trials that
+    // share settings; the array of BlockDefs (from the BlockDef config file) drives the Task
+    // level's block loop.
     public class BlockDef
     {
         /// <summary>

@@ -25,6 +25,19 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+A small toolbox of reusable ON-SCREEN UI PRIMITIVES drawn in the participant/experimenter
+scenes: HumanStartPanel (the "click to start / press to begin" panel between trials for human
+subjects), USE_StartButton and its shapes (Backdrop/Square/Circle/Line), ProgressBar, and
+UI_Debugger (an on-screen debug readout). Tasks and levels instantiate these instead of
+hand-building Unity UI objects.
+===============================================================================================
+*/
 using System;
 using UnityEngine;
 using UnityEngine.UI;

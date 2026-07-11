@@ -25,6 +25,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Shows a live mirror of exactly what the PARTICIPANT sees, on the experimenter screen.
+===============================================================================================
+*/
 using UnityEngine;
 using UnityEngine.UI;
 using System;

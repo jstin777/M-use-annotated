@@ -24,6 +24,19 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+Converts positions between the many coordinate systems an experiment cares about: screen
+pixels, proportions of the screen, centimeters, and DEGREES OF VISUAL ANGLE (DVA -- the
+vision-science standard, how big something looks to the eye given viewing distance). Set a
+stimulus location in DVA in a config and this is what turns it into on-screen pixels. Needs
+the monitor's physical size and the viewing distance (from SessionDef) to do the math.
+===============================================================================================
+*/
 using HiddenMaze;
 using System.Collections;
 using System.Collections.Generic;

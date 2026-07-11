@@ -25,6 +25,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Shows log messages/errors on the experimenter display; LogPanel.HasError() gates task start.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using System;
