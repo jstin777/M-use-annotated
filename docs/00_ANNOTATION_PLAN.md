@@ -89,7 +89,7 @@ edited (an added comment would be copied into every generated task).
 - [x] **B21** — `08_DESIGN_NOTES.md` (read-only design commentary)
 
 **Phase 3 — Risk Aversion blueprint**
-- [ ] **B22** — `07_BUILD_RISK_AVERSION_TASK.md`
+- [x] **B22** — `07_BUILD_RISK_AVERSION_TASK.md`
 
 **Finish**
 - [ ] **B23** — Final checklist update, `docs/CHANGELOG.md`, verification that master is untouched and no executable code changed
