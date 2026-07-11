@@ -24,6 +24,17 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+Low-level serial-port communication on a BACKGROUND THREAD (so blocking reads/writes never
+freeze the experiment's frame loop). Sent and received bytes are timestamped and handed to
+the SerialSentData / SerialRecvData files. Used by the SyncBox and any other serial device.
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;

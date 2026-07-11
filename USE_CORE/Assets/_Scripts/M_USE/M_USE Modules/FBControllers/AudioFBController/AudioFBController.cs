@@ -24,6 +24,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+AUDIO FEEDBACK: plays positive/negative sounds on correct/incorrect outcomes; tasks call it from their feedback states.
+===============================================================================================
+*/
 using System;
 using System.Collections.Generic;
 using UnityEngine;

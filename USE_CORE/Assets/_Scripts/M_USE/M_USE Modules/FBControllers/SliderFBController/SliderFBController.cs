@@ -24,6 +24,14 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+SLIDER/PROGRESS-BAR FEEDBACK: animates a slider filling up (e.g. progress toward a goal or
+accumulated reward). Tasks update it as trials succeed.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;

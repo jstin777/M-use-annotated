@@ -24,6 +24,18 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+Drives the on-screen "flash panels" -- small squares in a screen corner that flash in a known
+pattern, read by a PHOTODIODE. This gives a hardware-level ground truth of exactly when each
+frame actually appeared on the monitor, so stimulus-onset timing can be verified against the
+neural recording independent of software timestamps. Off unless FlashPanelsActive in config.
+===============================================================================================
+*/
 using UnityEngine;
 using UnityEngine.UI;
 using System;

@@ -24,6 +24,15 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+VISUAL "HALO" FEEDBACK: draws a colored glow around a chosen stimulus (e.g. green for
+correct, red for error). Delegates the actual particle/circle drawing to ParticleHalo /
+CircleHalo. A natural choice for signalling reward outcome in a decision task.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

@@ -25,6 +25,13 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Assorted low-level helper functions used by the ports code (byte/string conversions, etc.).
+===============================================================================================
+*/
 using UnityEngine;
 using System;
 using System.IO;

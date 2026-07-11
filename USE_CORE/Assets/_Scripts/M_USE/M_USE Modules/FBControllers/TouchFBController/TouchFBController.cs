@@ -25,6 +25,18 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+TOUCH-ACCURACY FEEDBACK: shows the small textures/messages when a selection fails in a
+specific way (held too long, released too soon, finger moved too far, touched during a
+non-selectable period). It also tallies error counts that feed the per-block touch
+statistics. Tasks enable it and set which error types give feedback.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using USE_Data;

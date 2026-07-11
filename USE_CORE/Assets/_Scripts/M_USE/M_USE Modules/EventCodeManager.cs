@@ -23,6 +23,21 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+Sends EVENT CODES -- small integers marking meaningful moments (stimulus on, choice made,
+reward given) -- out to neural-recording hardware so the recording can later be aligned to
+behavior. Task/level code calls SendCodeThisFrame("SomeEventName"); the manager looks the
+name up in the loaded event-code dictionaries (session + per-task, parsed from config), and
+queues the integer to go out over the SyncBox this frame. SendRangeCodeThisFrame(name, n)
+sends the n-th code of a range (e.g. per-block or per-trial-index codes). If event codes are
+inactive (no hardware), the calls are cheap no-ops.
+===============================================================================================
+*/
 using UnityEngine;
 using System;
 using System.Linq;

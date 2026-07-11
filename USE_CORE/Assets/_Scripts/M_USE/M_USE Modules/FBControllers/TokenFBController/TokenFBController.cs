@@ -24,6 +24,16 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+TOKEN-BAR FEEDBACK: the on-screen bar of tokens/points that fills as reward is earned and
+"cashes out" when full (firing OnTokenBarFilled, which the Trial level's OnTokenBarFull can
+handle). This is M-USE's standard VIRTUAL REWARD display for human/desktop builds -- likely
+what your Risk Aversion task uses to show points won on each choice.
+===============================================================================================
+*/
 using System;
 using UnityEngine;
 using USE_Data;

@@ -69,7 +69,7 @@ edited (an added comment would be copied into every generated task).
 - [x] **B5** — Modules: Settings Management, `USE_Settings.cs`, Data Management
 - [x] **B6** — Modules: InputHandling, StimulusHandling
 - [x] **B7** — Modules: ConfigUI, Initialization Screen
-- [ ] **B8** — Modules: FBControllers, `EventCodeManager.cs`, `SyncBoxController.cs`, Ports_Management, TimingVerification
+- [x] **B8** — Modules: FBControllers, `EventCodeManager.cs`, `SyncBoxController.cs`, Ports_Management, TimingVerification
 - [ ] **B9** — Modules: ExperimenterDisplay, ExperimenterView, Display Management, AIPlayer, `USE_Def_Namespace.cs`, `USE_UI.cs`, `ApplicationQuit.cs`
 - [ ] **B10** — `_Scripts/GeneralScripts/` (29 utility files)
 - [ ] **B11** — Task tooling: `Editor/TaskCreation.cs`, `Editor/GenerateConfigTemplates.cs`, `_USE_Tasks/USE_Tasks_CustomTypes.cs`, `Assets/WindowManager.cs` (+ document ScriptTemplates)
@@ -120,8 +120,8 @@ Legend: `[ ]` pending → `[x]` annotated. Line counts from Phase 0.
 
 ### B5–B9 — Modules (`_Scripts/M_USE/M_USE Modules/`)
 - [ ] `_Scripts/M_USE/M_USE Modules/ApplicationQuit.cs` (60)
-- [ ] `_Scripts/M_USE/M_USE Modules/EventCodeManager.cs` (314)
-- [ ] `_Scripts/M_USE/M_USE Modules/SyncBoxController.cs` (104)
+- [x] `_Scripts/M_USE/M_USE Modules/EventCodeManager.cs` (314)
+- [x] `_Scripts/M_USE/M_USE Modules/SyncBoxController.cs` (104)
 - [ ] `_Scripts/M_USE/M_USE Modules/USE_Def_Namespace.cs` (726)
 - [x] `_Scripts/M_USE/M_USE Modules/USE_Settings.cs` (996)
 - [ ] `_Scripts/M_USE/M_USE Modules/USE_UI.cs` (719)
@@ -158,13 +158,13 @@ Legend: `[ ]` pending → `[x]` annotated. Line counts from Phase 0.
 - [ ] `_Scripts/M_USE/M_USE Modules/ExperimenterView/ActivateMultiDisplays.cs` (47)
 - [ ] `_Scripts/M_USE/M_USE Modules/ExperimenterView/ExperimentInfoController.cs` (216)
 - [ ] `_Scripts/M_USE/M_USE Modules/ExperimenterView/EyePanelController.cs` (103)
-- [ ] `_Scripts/M_USE/M_USE Modules/FBControllers/AudioFBController/AudioFBController.cs` (113)
-- [ ] `_Scripts/M_USE/M_USE Modules/FBControllers/HaloFBController/CircleHalo.cs` (99)
-- [ ] `_Scripts/M_USE/M_USE Modules/FBControllers/HaloFBController/HaloFBController.cs` (348)
-- [ ] `_Scripts/M_USE/M_USE Modules/FBControllers/HaloFBController/ParticleHalo.cs` (73)
-- [ ] `_Scripts/M_USE/M_USE Modules/FBControllers/SliderFBController/SliderFBController.cs` (226)
-- [ ] `_Scripts/M_USE/M_USE Modules/FBControllers/TokenFBController/TokenFBController.cs` (406)
-- [ ] `_Scripts/M_USE/M_USE Modules/FBControllers/TouchFBController/TouchFBController.cs` (318)
+- [x] `_Scripts/M_USE/M_USE Modules/FBControllers/AudioFBController/AudioFBController.cs` (113)
+- [x] `_Scripts/M_USE/M_USE Modules/FBControllers/HaloFBController/CircleHalo.cs` (99)
+- [x] `_Scripts/M_USE/M_USE Modules/FBControllers/HaloFBController/HaloFBController.cs` (348)
+- [x] `_Scripts/M_USE/M_USE Modules/FBControllers/HaloFBController/ParticleHalo.cs` (73)
+- [x] `_Scripts/M_USE/M_USE Modules/FBControllers/SliderFBController/SliderFBController.cs` (226)
+- [x] `_Scripts/M_USE/M_USE Modules/FBControllers/TokenFBController/TokenFBController.cs` (406)
+- [x] `_Scripts/M_USE/M_USE Modules/FBControllers/TouchFBController/TouchFBController.cs` (318)
 - [x] `_Scripts/M_USE/M_USE Modules/Initialization Screen/LocateFile/FileItem.cs` (89)
 - [x] `_Scripts/M_USE/M_USE Modules/Initialization Screen/LocateFile/LocateFile.cs` (73)
 - [x] `_Scripts/M_USE/M_USE Modules/Initialization Screen/LocateFile/StandaloneFileBrowser/IStandaloneFileBrowser.cs` (13)
@@ -189,13 +189,13 @@ Legend: `[ ]` pending → `[x]` annotated. Line counts from Phase 0.
 - [x] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/GazeTracker.cs` (79)
 - [x] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/TobiiEyeTrackerController.cs` (98)
 - [x] `_Scripts/M_USE/M_USE Modules/InputHandling/EyeTracker/TobiiGazeDataSubscription.cs` (149)
-- [ ] `_Scripts/M_USE/M_USE Modules/Ports_Management/SerialPortThreaded.cs` (413)
-- [ ] `_Scripts/M_USE/M_USE Modules/Ports_Management/UDPManager.cs` (202)
-- [ ] `_Scripts/M_USE/M_USE Modules/Ports_Management/USE_Utilities.cs` (351)
+- [x] `_Scripts/M_USE/M_USE Modules/Ports_Management/SerialPortThreaded.cs` (413)
+- [x] `_Scripts/M_USE/M_USE Modules/Ports_Management/UDPManager.cs` (202)
+- [x] `_Scripts/M_USE/M_USE Modules/Ports_Management/USE_Utilities.cs` (351)
 - [x] `_Scripts/M_USE/M_USE Modules/Settings Management/ImportSettings_Level.cs` (1132)
 - [x] `_Scripts/M_USE/M_USE Modules/StimulusHandling/StimDefPointer.cs` (59)
 - [x] `_Scripts/M_USE/M_USE Modules/StimulusHandling/USE_StimulusManagement.cs` (900)
-- [ ] `_Scripts/M_USE/M_USE Modules/TimingVerification/FlashPanelController.cs` (179)
+- [x] `_Scripts/M_USE/M_USE Modules/TimingVerification/FlashPanelController.cs` (179)
 
 ### B10 — GeneralScripts
 - [ ] `_Scripts/GeneralScripts/ButtonHover.cs` (29)

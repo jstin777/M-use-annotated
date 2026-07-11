@@ -24,6 +24,14 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Sends/receives data over UDP network packets -- an alternative to serial for talking to
+external systems (e.g. a recording rig on the network). Parallel to SerialPortThreaded.
+===============================================================================================
+*/
 using UnityEngine;
 using System;
 using System.Collections;

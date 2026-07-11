@@ -23,6 +23,20 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+Talks to the "SyncBox" hardware over the serial port: the box that fires TTL pulses for
+event codes, delivers REWARD PULSES (SendRewardPulses -- e.g. juice/pellet dispenser), and
+triggers ultrasonic stimulation (SendSonication). Commands are queued as strings and written
+by the threaded serial port controller. Relevant to your Risk Aversion task only in that
+reward delivery ultimately flows through here when running on real reward hardware; on a
+desktop/human build the reward is virtual (points/tokens) and this is unused.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
