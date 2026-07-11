@@ -84,7 +84,7 @@ edited (an added comment would be copied into every generated task).
 
 **Phase 2 — documentation (in `docs/`)**
 - [x] **B18** — `01_REPO_GUIDE.md` + `03_DIRECTORY_MAP.md`
-- [ ] **B19** — `02_ARCHITECTURE.md` + `04_GLOSSARY.md`
+- [x] **B19** — `02_ARCHITECTURE.md` + `04_GLOSSARY.md`
 - [ ] **B20** — `05_READING_ORDER.md` + `06_ANATOMY_OF_A_TASK.md` (EffortControl dissection)
 - [ ] **B21** — `08_DESIGN_NOTES.md` (read-only design commentary)
 
