@@ -23,6 +23,63 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The SESSION LEVEL -- the top of M-USE's three-level hierarchy and the outermost "program" of
+an experiment. Exactly one of these exists per run (as the empty subclass
+M_USE_ControlLevel_Session attached in the _TaskSelection scene), and it is the ONE control
+level driven directly by Unity's frame loop (isMainLevel).
+
+Its DefineControlLevel() -- the giant method that makes up most of this file -- builds the
+session's state machine. The main flow (arrows = "terminates into"):
+
+  InitScreen -> SetupSession -> SessionBuilder -> SelectTask <---------------------+
+                                     |               |  ^                          |
+                                     |  (eye tracker |  | (task ends,              |
+                                     |   active:)    v  |  back to menu)           |
+                                     |            LoadTask -> SetupTask -> RunTask-+
+                                     v
+                     LoadGazeCalibration -> SetupGazeCalibration -> GazeCalibration -> SelectTask
+
+  ...and when all tasks are done:  SelectTask -> FinishSession -> SaveData -> QuitApplication
+
+  * InitScreen         : startup menus (subject ID, where configs live, where data goes);
+                         runs the InitScreen_Level child.
+  * SetupSession       : reads the session config files, creates data files, pre-verifies
+                         every task; runs the SetupSession_Level child.
+  * SessionBuilder     : experimenter arranges/starts the queue of tasks to run.
+  * (GazeCalibration   : optional detour to calibrate the Tobii eye tracker.)
+  * SelectTask         : shows the task-icon menu; a click (or timeout) picks the next task.
+  * LoadTask           : loads the chosen task's Unity scene ADDITIVELY (added on top of the
+                         master scene, not replacing it) and finds its TaskLevel component.
+  * SetupTask          : runs the SetupTask_Level child to read that task's config files.
+  * RunTask            : hands control to the task's own TaskLevel state machine (added as
+                         this state's CHILD level) until the task reports Terminated.
+  * FinishSession      : optional on-screen summary of what was run.
+  * SaveData / Quit    : flush all data files, close hardware ports, exit.
+
+HOW A TASK "RUNS" UNDER THIS LEVEL
+----------------------------------
+RunTask does almost nothing itself -- the line runTask.AddChildLevel(CurrentTask) (in
+LoadTask's termination) plugs the task's entire TaskLevel state machine in as a child, and
+the frame-forwarding described in USE_States.cs does the rest. Every frame, this level's
+LateUpdate bookkeeping also appends frame/gaze/serial data to the data buffers.
+
+CONCEPTS WORTH KNOWING HERE (glossary has more)
+-----------------------------------------------
+* Additive scene loading -- Unity can have several scenes loaded at once; each task lives in
+  its own scene stacked on the master scene, then gets unloaded when the task ends.
+* Reflection (SetCurrentTask / MakeGenericMethod) -- the session only knows the chosen task's
+  name as a STRING at runtime, so it looks the task's C# type up in
+  USE_Tasks_CustomTypes.CustomTaskDictionary and builds the properly-typed call on the fly.
+* Coroutines (StartCoroutine) -- Unity methods that can pause mid-way ("yield") and resume on
+  later frames; used for anything that must wait (file I/O, downloads, scene loads).
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -51,6 +108,11 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace USE_ExperimentTemplate_Session
 {
+    // The fields below are the session's working memory: references to the data-file writers,
+    // the list of task levels verified at startup (ActiveTaskLevels), whichever task is running
+    // now (CurrentTask), the experimenter-display objects, cameras, and UI pieces found or
+    // spawned at startup. [HideInInspector] just hides a public field from Unity's Inspector
+    // panel so the editor UI stays uncluttered.
     public class ControlLevel_Session_Template : ControlLevel
     {
         [HideInInspector] public bool TasksFinished;
@@ -121,6 +183,9 @@ namespace USE_ExperimentTemplate_Session
         public SessionSummaryController SessionSummaryController;
 
 
+        // The session's entire state machine is built right here, following the recipe from
+        // USE_States.cs: create States -> attach behavior -> wire transitions. The banner comments
+        // (//XxxState ---...) mark each state's wiring; the diagram in the header maps the flow.
         public override void DefineControlLevel()
         {
             #if (UNITY_WEBGL)
@@ -169,6 +234,9 @@ namespace USE_ExperimentTemplate_Session
             if (Session.SessionAudioController == null)
                 Session.SessionAudioController = GameObject.Find("MiscScripts").AddComponent<SessionAudioController>();
 
+            // InitScreen: the whole startup UI lives in the InitScreen_Level child (its own file).
+            // This state simply waits for that child to finish, then builds the experimenter display
+            // and (desktop builds) a mirror camera the experimenter can watch.
             //InitScreen State---------------------------------------------------------------------------------------------------------------
             initScreen.AddChildLevel(initScreen_Level);
             initScreen.SpecifyTermination(() => initScreen.ChildLevel.Terminated, setupSession, () =>
@@ -186,6 +254,11 @@ namespace USE_ExperimentTemplate_Session
 
             string selectedConfigFolderName = null;
 
+            // SetupSession: delegates the heavy lifting (config parsing, data folders, task
+            // verification) to the SetupSession_Level child. The UpdateMethod here handles optional
+            // neurophysiology hardware: opening the serial port and SyncBox once the config says they
+            // are active. The termination method then creates the on-disk data files (note the
+            // coroutines) and switches on the gaze tracker / flash panels if configured.
             //SetupSession State---------------------------------------------------------------------------------------------------------------
             setupSession.AddChildLevel(setupSessionLevel);
 
@@ -272,6 +345,10 @@ namespace USE_ExperimentTemplate_Session
                 Session.EventCodeManager.SendCodeThisFrame("SetupSessionEnds");
             });
             
+            // The three GazeCalibration states are an optional detour used only when an eye tracker is
+            // active: load the GazeCalibration task (it is a real M-USE task living in _USE_Tasks),
+            // set it up, run it, then return to SelectTask. Note the reflection trick (see header) used
+            // to call SetCurrentTask<T> with a task type known only at runtime.
             //LoadGazeCalibration State---------------------------------------------------------------------------------------------------------------
             loadGazeCalibration.AddSpecificInitializationMethod(() =>
             {
@@ -418,6 +495,10 @@ namespace USE_ExperimentTemplate_Session
             Dictionary<string, GameObject> taskButtonGOs = new Dictionary<string, GameObject>();
 
 
+            // SessionBuilder: shows the drag-and-drop panel where the experimenter arranges the queue
+            // of task runs. Ends when the Run button is clicked -- into gaze calibration if an eye
+            // tracker is in use, straight to SelectTask otherwise (web builds with URL parameters skip
+            // the panel entirely).
             //SessionBuilder State---------------------------------------------------------------------------------------------------------------
             sessionBuilder.AddUniversalInitializationMethod(() =>
             {
@@ -446,6 +527,11 @@ namespace USE_ExperimentTemplate_Session
                 SessionBuilderGO.SetActive(false);
             });
 
+            // SelectTask: builds (once) and shows the grid of task-icon buttons. "Guided" selection
+            // grays out everything except the next task in the queue. The state ends when a button is
+            // chosen -- by click/touch (tracked through SelectionHandler), or automatically when the
+            // TaskSelectionTimeout expires (the AddTimer below picks the next available task) -- or
+            // when the queue is exhausted (TasksFinished -> FinishSession).
             //SelectTask State---------------------------------------------------------------------------------------------------------------
             bool startedSonicationTesting = false;
 
@@ -743,6 +829,10 @@ namespace USE_ExperimentTemplate_Session
 
             });
             selectTask.AddLateUpdateMethod(() => { Session.EventCodeManager.CheckFrameEventCodeBuffer(); });
+            // LoadTask: additively loads the chosen task's scene, then uses reflection (header) to
+            // fetch its TaskLevel component. Its termination is where the magic hand-off happens:
+            // runTask.AddChildLevel(CurrentTask) plugs the task's state machine into this level, the
+            // task scene becomes the "active" scene, and data paths switch over to the task.
             //LoadTask State---------------------------------------------------------------------------------------------------------------
             loadTask.AddSpecificInitializationMethod(() =>
             {
@@ -855,6 +945,10 @@ namespace USE_ExperimentTemplate_Session
                 StartCoroutine(FrameData.AppendDataToFile());
             });
 
+            // RunTask: the task's own state machine (added as this state's child) does all the real
+            // work; this state just keeps per-frame bookkeeping going (event codes, selections, serial
+            // and gaze data). When the task reports Terminated, the termination method harvests its
+            // results for the summary displays, unloads its scene, and loops back to SelectTask.
             //RunTask State---------------------------------------------------------------------------------------------------------------
             runTask.AddUniversalInitializationMethod(() =>
             {
@@ -919,6 +1013,8 @@ namespace USE_ExperimentTemplate_Session
                 selectedConfigFolderName = null;
             });
 
+            // FinishSession: for human participants, shows a summary panel of all tasks run (skipped
+            // entirely for non-human sessions or if no trials were completed).
             //FinishSession State---------------------------------------------------------------------------------------------------------------
             bool skipSessionSummary = false;
             finishSession.AddSpecificInitializationMethod(() =>
@@ -956,6 +1052,8 @@ namespace USE_ExperimentTemplate_Session
             finishSession.AddTimer(() => Session.SessionDef.SessionSummaryDuration, () => saveData);
 
 
+            // SaveData: flushes everything to disk/server, closes the serial port, then (web builds
+            // recruited via Prolific) redirects the participant to Prolific's completion page.
             //SaveData State---------------------------------------------------------------------------------------------------------------
             saveData.AddSpecificInitializationMethod(() =>
             {
@@ -1009,6 +1107,13 @@ namespace USE_ExperimentTemplate_Session
         }
 
         //----------------------------------------------------------------------------------------------------------------------------------
+        // ---------------------------------------------------------------------------------------
+        // Helper methods used by the states above: building the experimenter display and mirror
+        // camera, creating/copying config+data folders (locally or on the server), toggling
+        // audio/human-version buttons, wiring the render texture that mirrors the participant's
+        // view onto the experimenter display, appending serial-port data each frame, and resolving
+        // config folder paths for each of the three config sources.
+        // ---------------------------------------------------------------------------------------
         private IEnumerator SonicationUnitTest()
         {
             SonicationTestingGO.SetActive(true);
@@ -1526,6 +1631,9 @@ namespace USE_ExperimentTemplate_Session
         }
         
         
+        // Generic method invoked VIA REFLECTION from LoadTask/LoadGazeCalibration (see header):
+        // finds the freshly-loaded task scene's "<TaskName>_Scripts" object, grabs its TaskLevel
+        // component with the right compile-time type T, and registers it as CurrentTask.
         public void SetCurrentTask<T>(string taskName) where T : ControlLevel_Task_Template
         {
             CurrentTask = GameObject.Find(taskName + "_Scripts").GetComponent<T>();

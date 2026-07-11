@@ -63,7 +63,7 @@ edited (an added comment would be copied into every generated task).
 **Phase 1 — core engine, session flow, modules, utilities**
 - [x] **B0** — This plan (Phase 0)
 - [x] **B1** — State-machine foundation: `USE_States.cs`, `USE_ExperimentTemplate_Classes.cs`, `Session.cs`, `M_USE_ControlLevel_Session.cs`
-- [ ] **B2** — Session level: `USE_ExperimentTemplate_Session.cs`, `SetupSession_Level.cs`, `InitScreen_Level.cs`
+- [x] **B2** — Session level: `USE_ExperimentTemplate_Session.cs`, `SetupSession_Level.cs`, `InitScreen_Level.cs`
 - [ ] **B3** — Task level: `USE_ExperimentTemplate_Task.cs`, `SetupTask_Level.cs`, `VerifyTask_Level.cs`
 - [ ] **B4** — Trial level: `USE_ExperimentTemplate_Trial.cs`, `SetupTrial_Level.cs`
 - [ ] **B5** — Modules: Settings Management, `USE_Settings.cs`, Data Management
@@ -105,9 +105,9 @@ Legend: `[ ]` pending → `[x]` annotated. Line counts from Phase 0.
 - [x] `_Scripts/M_USE/M_USE Hierarchical Finite State Machine/M_USE_ControlLevel_Session.cs` (30)
 
 ### B2 — Session level
-- [ ] `_Scripts/M_USE/M_USE Hierarchical Finite State Machine/USE_ExperimentTemplate_Session.cs` (1536)
-- [ ] `_Scripts/M_USE/M_USE Hierarchical Finite State Machine/SetupSession_Level.cs` (340)
-- [ ] `_Scripts/M_USE/M_USE Hierarchical Finite State Machine/InitScreen_Level.cs` (593)
+- [x] `_Scripts/M_USE/M_USE Hierarchical Finite State Machine/USE_ExperimentTemplate_Session.cs` (1536)
+- [x] `_Scripts/M_USE/M_USE Hierarchical Finite State Machine/SetupSession_Level.cs` (340)
+- [x] `_Scripts/M_USE/M_USE Hierarchical Finite State Machine/InitScreen_Level.cs` (593)
 
 ### B3 — Task level
 - [ ] `_Scripts/M_USE/M_USE Hierarchical Finite State Machine/USE_ExperimentTemplate_Task.cs` (1217)

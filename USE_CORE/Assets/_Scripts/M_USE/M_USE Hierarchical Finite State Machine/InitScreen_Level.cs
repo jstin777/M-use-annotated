@@ -23,6 +23,30 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+A CHILD control level that runs inside the Session level's very first state ("InitScreen").
+It is the boot menu of M-USE: the screens shown before anything experimental happens, where
+the experimenter (or web participant) supplies what the session needs to start:
+
+  * where CONFIGS come from -- built-in defaults, a local folder, or a server
+    (this sets Session.UsingDefaultConfigs / UsingLocalConfigs / UsingServerConfigs);
+  * where DATA is stored -- locally, on the server, or not at all;
+  * subject ID / age and similar session details.
+
+Its three states:  Setup -> WaitForStartPressed -> CollectInfoScreen -> (level ends,
+returning control to the Session level, which then moves on to SetupSession).
+
+Everything below DefineControlLevel() is button/toggle plumbing: handlers the UI buttons
+call (HandleConfirmButtonPress, HandleConnectToServerButtonPressed...), small helpers that
+show/hide panels and record the choices into the Session switchboard, and an on-screen
+keyboard for touchscreen use.
+===============================================================================================
+*/
 using System.Collections.Generic;
 using UnityEngine;
 using USE_States;

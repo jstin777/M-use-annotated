@@ -24,6 +24,31 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+A CHILD control level that runs inside the Session level's "SetupSession" state. It does the
+session's startup chores in four states, in order:
+
+  ImportSessionSettings -> CreateDataFolder -> LoadTaskScene -> VerifyTask
+                                                   ^                |
+                                                   +--(next task)---+
+  * ImportSessionSettings : hands the ImportSettings_Level child a shopping list (the
+                            SessionConfig file and the session event-code file) and stores
+                            the parsed results into Session.SessionDef / EventCodeManager.
+  * CreateDataFolder      : creates the on-disk (or on-server) session data folder.
+  * LoadTaskScene+VerifyTask : a LOOP over every task named in the session config's
+                            TaskMappings -- additively load its scene, run VerifyTask_Level
+                            on it (checks its configs parse), unload it, repeat. This is why
+                            a config typo in ANY task fails fast at session start rather
+                            than 40 minutes into a recording session.
+The setupPaused / *ed booleans are handshake flags: UI code elsewhere can pause the pipeline
+(e.g. while an error dialog is showing) and each state also waits for its own "done" flag.
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -175,6 +200,9 @@ public class SetupSession_Level : ControlLevel
     }
 
 
+    // Invoked via reflection (the task's type is only known at runtime from its name string);
+    // fetches the task scene's TaskLevel component with the correct type T. The original
+    // in-code comment below notes why this must live inside an invoked method.
     public void GetTaskLevelType<T>(string configFolderName, VerifyTask_Level verifyTask_Level) where T : ControlLevel_Task_Template
     {
         //Gets the task level type using reflection which cannot be done outside an invoked method
@@ -183,6 +211,9 @@ public class SetupSession_Level : ControlLevel
     }
 
 
+    // Builds the session's file identity: FilePrefix = "Session_<timestamp>_<SubjectID>" is the
+    // stem every data file name starts with, and the data paths point either at the local Data
+    // Folder or the server-side session folder.
     private void SetDataPaths()
     {
         Session.FilePrefix = $"Session_{DateTime.Now.ToString("MM_dd_yy__HH_mm_ss")}_{Session.SubjectID}";
