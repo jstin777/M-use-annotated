@@ -24,6 +24,21 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+A small CHILD control level run inside the Session level's "SetupTask" state (and the
+gaze-calibration setup state), each time a task is about to start. Two states:
+
+  VerifyTask -> OtherSetup -> (ends; Session level moves on to RunTask)
+
+VerifyTask re-runs the same VerifyTask_Level used at session startup -- this time for real
+(verifyOnly = false): the task's configs are parsed INTO the task, its trial/block defs are
+built, and its stimuli are found/loaded. OtherSetup then creates the task's data files
+(block/trial/frame data) and switches the experimenter display to the new task.
+===============================================================================================
+*/
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;

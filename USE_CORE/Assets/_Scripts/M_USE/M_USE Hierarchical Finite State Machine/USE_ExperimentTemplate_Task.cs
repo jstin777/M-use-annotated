@@ -24,6 +24,57 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+The TASK LEVEL template: the base class (ControlLevel_Task_Template) that every task's
+<Task>_TaskLevel.cs inherits from. One instance exists per task scene; the Session level
+plugs it in as the child of its RunTask state while that task is running.
+
+A "task" in M-USE = an ordered series of BLOCKS, each block = a series of TRIALS.
+This level manages the BLOCK loop; the trials themselves belong to the Trial level
+(USE_ExperimentTemplate_Trial.cs), which is plugged in as the child of RunBlock:
+
+     RunBlock  ->  BlockFeedback  --(more blocks left)-->  RunBlock   (loop)
+                        |
+                        +--(that was the last block)--->  FinishTask  ->  (level ends;
+                                                          Session level returns to its menu)
+
+  * RunBlock      : resets per-block counters, selects BlockDefs[BlockCount], hands the
+                    Trial level everything it needs (this block's TrialDefs, the stimulus
+                    groups, config-UI variables), then lets the Trial level run all trials.
+  * BlockFeedback : one-frame bookkeeping state -- writes block data to disk and loops or exits.
+  * FinishTask    : optionally shows a task-results panel, flushes remaining data, cleans up.
+
+THE DEF FAMILY (the config-file backbone -- learn these four words!)
+--------------------------------------------------------------------
+  TaskDef   -- one per task   : task-wide settings        (read from TaskDef file)
+  BlockDef  -- one per block  : that block's parameters   (read from BlockDef file)
+  TrialDef  -- one per trial  : that trial's parameters   (read from TrialDef file)
+  StimDef   -- one per stimulus: what/where/how to show   (read from StimDef file)
+Each task subclasses these (in its <Task>_Namespace.cs) to add task-specific fields, and
+registers its versions in USE_Tasks_CustomTypes.CustomTaskDictionary -- which is what
+SpecifyTypes() looks up here at runtime.
+
+STIMULUS HANDLING (the four StimGroup buckets)
+----------------------------------------------
+PreloadedStims (placed in the scene), PrefabStims (loaded from prefab assets),
+ExternalStims (image/model files from the config folders), RuntimeStims (created on the
+fly). The TaskStims class at the bottom of this file wraps creating/joining StimGroups --
+groups of stimuli that can be shown/hidden together, tied to state initialization and
+termination (see USE_StimulusManagement in the Modules folder).
+
+WHAT A NEW TASK ACTUALLY OVERRIDES
+----------------------------------
+Usually only a handful of the "virtual" methods (virtual = subclass MAY replace it):
+DefineBlockData/DefineTrialData (via the Trial level), SetBlockSummaryString,
+GetTaskSummaryData/GetTaskResultsData (what shows on summary screens), DefineCustomSettings,
+and the stimulus definition hooks. Everything else just works from the config files.
+===============================================================================================
+*/
 using System;
 using System.Text;
 using System.Collections.Generic;
@@ -169,6 +220,10 @@ namespace USE_ExperimentTemplate_Task
             return (T)TaskDef;
         }
 
+        // DefineTaskLevel -- called by the Session level once this task's scene is loaded (NOT by
+        // Unity's Awake, unlike the session level). Builds the three-state block loop shown in the
+        // header, wires the Trial level in as RunBlock's child, and prepares the loading screen,
+        // config-UI panel, lighting, canvases, and input for this task.
         public void DefineTaskLevel()
         {
             Session.TaskLevel = this;
@@ -273,6 +328,10 @@ namespace USE_ExperimentTemplate_Task
 
             });
 
+            // RunBlock: per-block reset + hand-off to the Trial level (its child). Note how everything
+            // the Trial level needs is passed by assignment right here -- this block's TrialDefs, the
+            // stim groups, and the live config-UI variables. Ends when the Trial level reports
+            // Terminated (i.e. all trials of this block are done, or the block was force-ended).
             //RunBlock State-----------------------------------------------------------------------------------------------------
             RunBlock.AddUniversalInitializationMethod(() =>
             {
@@ -321,6 +380,9 @@ namespace USE_ExperimentTemplate_Task
             });
             RunBlock.SpecifyTermination(() => TrialLevel.Terminated, BlockFeedback);
             
+            // BlockFeedback: brief bookkeeping state between blocks. Its two SpecifyTermination lines
+            // implement the loop: more blocks left -> back to RunBlock; last block -> FinishTask.
+            // ("() => true && ..." simply means the criterion is evaluated immediately each frame.)
             //BlockFeedback State-----------------------------------------------------------------------------------------------------
             BlockFeedback.AddUniversalInitializationMethod(() =>
             {
@@ -343,6 +405,10 @@ namespace USE_ExperimentTemplate_Task
                 StartCoroutine(FrameData.AppendDataToFile());
             });
 
+            // FinishTask: optional task-results screen (skipped if TaskResultsDuration is 0), final
+            // data flush -- including the case where the experimenter force-ended the task with the
+            // end-task hotkey -- and cleanup of feedback controllers and gaze-calibration state.
+            // Terminating into null ends this whole level; the Session level then unloads the scene.
             //FinishTask State-----------------------------------------------------------------------------------------------------
             float taskFeedbackDuration = 0f;
             FinishTask.AddDefaultInitializationMethod(() =>
@@ -467,6 +533,19 @@ namespace USE_ExperimentTemplate_Task
         }
 
 
+        // ---------------------------------------------------------------------------------------
+        // Helper methods used by tasks and by the states above. Highlights for a new task author:
+        //  * SetSkyBox(contextName)        -- sets the trial background ("context") image.
+        //  * HandleTrialAndBlockDefs       -- turns parsed config files into the BlockDefs/
+        //                                     AllTrialDefs arrays (and lets each BlockDef generate
+        //                                     its own TrialDefs if the config works that way).
+        //  * FindStims / Define...Stims    -- populate the four stimulus buckets from the scene,
+        //                                     prefabs, or external files.
+        //  * CheckBlockEnd(...)            -- ready-made block-ending rules (fixed trial count, or
+        //                                     performance/accuracy criteria over a sliding window).
+        //  * DetermineTrialDefDifficultyLevel -- ready-made staircase/adaptive difficulty logic.
+        //  * GetTaskSummaryData/GetTaskResultsData -- override to control the summary screens.
+        // ---------------------------------------------------------------------------------------
         public bool CheckForcedTaskEnd()
         {
             if (ForceTaskEnd)
@@ -1102,6 +1181,9 @@ public class TaskLevelTemplate_Methods
         }
     }
 
+    // TaskStims -- the task's stimulus bookkeeper: owns the named StimGroups and the AllTaskStims
+    // pool, with helpers to create groups (optionally tied to a State so the group auto-shows on
+    // that state's start and auto-hides on its end) and to avoid duplicate loading by path.
     public class TaskStims
     {
         public StimGroup AllTaskStims;
@@ -1192,6 +1274,9 @@ public class TaskLevelTemplate_Methods
         }
     }
 
+    // CustomSettings -- one extra task-specific config file: what filename to search for, what
+    // C# type to parse it into, and the parsed result. Tasks list these in
+    // DefineCustomSettings() to pull in config files beyond the standard Def family.
     public class CustomSettings
     {
         public string SearchString;

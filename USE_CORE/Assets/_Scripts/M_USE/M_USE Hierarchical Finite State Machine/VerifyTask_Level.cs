@@ -24,6 +24,26 @@ SOFTWARE.
 
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+A CHILD control level that checks and/or loads ONE task's configuration. It runs in two
+different situations:
+  1. at SESSION start (inside SetupSession_Level) with verifyOnly=true, once per task in
+     the session -- a fast sanity pass so any config error surfaces before data collection;
+  2. at TASK start (inside SetupTask_Level) with verifyOnly=false -- this time keeping the
+     results: parsed defs and stimuli are installed into the task level for actual use.
+
+Its states:  ImportTaskSettings -> HandleTrialAndBlockDefs -> FindStims -> (ends)
+  * ImportTaskSettings      : hands ImportSettings_Level the task's config-file shopping
+                              list (TaskDef, BlockDef, TrialDef, StimDef, event codes,
+                              feedback definitions, custom settings...) and collects the
+                              parsed results into the task level.
+  * HandleTrialAndBlockDefs : builds the BlockDefs / AllTrialDefs arrays from what parsed.
+  * FindStims               : populates the task's stimulus buckets.
+===============================================================================================
+*/
 using System;
 using System.Collections;
 using System.Collections.Generic;
