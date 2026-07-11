@@ -1,3 +1,11 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+Tiny Windows-only helper that sets the OS window's title bar text at startup (via a native
+user32.dll call). Cosmetic; irrelevant on Mac/web builds.
+===============================================================================================
+*/
 using System.Runtime.InteropServices;
 using UnityEngine;
 public class WindowManager : MonoBehaviour

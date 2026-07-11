@@ -1,3 +1,16 @@
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+An Editor tool (menu: USE > Create Config File Templates, currently commented out) that
+generates BLANK CONFIG-FILE TEMPLATES for a task by reflecting over its Def types: it writes
+a tab-delimited header row of every field name (for the "Array" configs like TrialDef/
+BlockDef/StimDef) or a JSON skeleton. Handy starting point so you do not have to type every
+column name by hand when authoring a new task's config files.
+===============================================================================================
+*/
 using System;
 using System.Collections.Generic;
 using System.Reflection;

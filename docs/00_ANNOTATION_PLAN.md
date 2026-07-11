@@ -72,7 +72,7 @@ edited (an added comment would be copied into every generated task).
 - [x] **B8** — Modules: FBControllers, `EventCodeManager.cs`, `SyncBoxController.cs`, Ports_Management, TimingVerification
 - [x] **B9** — Modules: ExperimenterDisplay, ExperimenterView, Display Management, AIPlayer, `USE_Def_Namespace.cs`, `USE_UI.cs`, `ApplicationQuit.cs`
 - [x] **B10** — `_Scripts/GeneralScripts/` (29 utility files)
-- [ ] **B11** — Task tooling: `Editor/TaskCreation.cs`, `Editor/GenerateConfigTemplates.cs`, `_USE_Tasks/USE_Tasks_CustomTypes.cs`, `Assets/WindowManager.cs` (+ document ScriptTemplates)
+- [x] **B11** — Task tooling: `Editor/TaskCreation.cs`, `Editor/GenerateConfigTemplates.cs`, `_USE_Tasks/USE_Tasks_CustomTypes.cs`, `Assets/WindowManager.cs` (+ document ScriptTemplates)
 
 **Phase 1 (cont.) — task library**
 - [ ] **B12** — **EffortControl** (most thorough — closest model for Risk Aversion)
@@ -229,10 +229,10 @@ Legend: `[ ]` pending → `[x]` annotated. Line counts from Phase 0.
 - [x] `_Scripts/GeneralScripts/VertexWobble.cs` (68)
 
 ### B11 — Task tooling
-- [ ] `Editor/TaskCreation.cs` (250)
-- [ ] `Editor/GenerateConfigTemplates.cs`
-- [ ] `_USE_Tasks/USE_Tasks_CustomTypes.cs` (256)
-- [ ] `WindowManager.cs`
+- [x] `Editor/TaskCreation.cs` (250)
+- [x] `Editor/GenerateConfigTemplates.cs`
+- [x] `_USE_Tasks/USE_Tasks_CustomTypes.cs` (256)
+- [x] `WindowManager.cs`
 
 ### B12–B17 — Task library (`_USE_Tasks/`)
 - [ ] `_USE_Tasks/AntiSaccade/AntiSaccade_Namespace.cs` (129)

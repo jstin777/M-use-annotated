@@ -23,6 +23,49 @@ SOFTWARE.
 */
 
 
+/*
+===============================================================================================
+ BEGINNER'S FILE GUIDE  (annotation -- comments only; no code changed)
+===============================================================================================
+WHAT THIS FILE IS
+-----------------
+THE NEW-TASK WIZARD -- the single most useful file to understand before building your Risk
+Aversion task. It adds two menu commands to the Unity Editor's top menu bar:
+
+   USE > Create Task Scripts   -> CreateTaskScripts(taskName)
+   USE > Create Task Scene     -> CreateTaskScene(taskName)
+
+"Editor" scripts (this folder) run INSIDE the Unity Editor as tooling; they are not part of a
+build. That is why moving/renaming task files by hand is dangerous but THIS tool is safe: it
+does the whole job correctly.
+
+WHAT "Create Task Scripts" DOES (run this FIRST)
+------------------------------------------------
+ 1. Makes the folder Assets/_USE_Tasks/<TaskName>/.
+ 2. Copies the three script templates from Assets/ScriptTemplates, replacing the placeholder
+    #TASKNAME# with your task's name, producing:
+        <TaskName>_Namespace.cs   (your TaskDef/BlockDef/TrialDef/StimDef/TrialData subclasses)
+        <TaskName>_TaskLevel.cs   (your block-level logic; extends ControlLevel_Task_Template)
+        <TaskName>_TrialLevel.cs  (your trial-level logic; extends ControlLevel_Trial_Template)
+ 3. REGISTERS the task by editing _USE_Tasks/USE_Tasks_CustomTypes.cs -- it inserts a
+    "using <TaskName>_Namespace;" line and a CustomTaskDictionary entry at the special
+    "DO NOT DELETE THIS LINE" markers. This registration is how the Session level later
+    finds your task's C# types from just its name string (see the reflection in the
+    Session template). Doing this by hand is exactly the error-prone step the tool removes.
+
+WHAT "Create Task Scene" DOES (run this SECOND, after Unity recompiles)
+----------------------------------------------------------------------
+ Creates <TaskName>.unity, renames its camera to "<TaskName>_Camera", makes a
+ "<TaskName>_Scripts" object, and attaches your new TaskLevel + TrialLevel components to it
+ (via reflection, since their types only exist after step 1 compiles). It also sets the
+ standard flags (isMainLevel=false, CallDefineLevelAutomatically=false, etc.) the engine
+ expects. These exact names ("<TaskName>_Camera", "<TaskName>_Scripts") are what the Session
+ level's GameObject.Find calls look for at runtime -- another reason to let the tool do it.
+
+The EditorWindow classes at the bottom are just the little pop-up boxes that ask for the
+task name. docs/07_BUILD_RISK_AVERSION_TASK.md walks through using all of this end to end.
+===============================================================================================
+*/
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -80,6 +123,9 @@ static class TaskCreation
         TemplateStringConstants = new Dictionary<string, string>() {{"#TASKNAME#",TaskName}, {"#NOTRIM#", "\n"}};
     }
     
+    // STEP 1 of making a task (menu: USE > Create Task Scripts). See the header for the full
+    // sequence: create folder -> copy the 3 templates with #TASKNAME# filled in -> register the
+    // task in USE_Tasks_CustomTypes.cs at the DO-NOT-DELETE markers.
     public static void CreateTaskScripts(string taskName)
     {
         UpdateFields(taskName);
@@ -145,6 +191,10 @@ static class TaskCreation
         return text;
     }
     
+    // STEP 2 (menu: USE > Create Task Scene). Run only AFTER step 1's scripts have compiled.
+    // Builds the .unity scene and attaches your TaskLevel/TrialLevel to a "<TaskName>_Scripts"
+    // object, with the camera named "<TaskName>_Camera" -- the exact names the Session level
+    // searches for when it loads your task.
     public static void CreateTaskScene(string taskName)
     {
         UpdateFields(taskName);
@@ -191,6 +241,8 @@ static class TaskCreation
 
 }
 
+// Helper: adds a component of a type only known at runtime (your new Task/Trial level) to a
+// GameObject. Needed because those types don't exist until step 1's scripts compile.
 public class ReflectionTypes
 {
     public ControlLevel_Trial_Template UpdateTrialLevel<T>(GameObject scriptObject) where T : ControlLevel_Trial_Template
